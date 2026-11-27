@@ -1,0 +1,15 @@
+<header class="site-header">
+  <nav class="nav container" aria-label="Main">
+    <a class="brand" href="<%= relative_url '/' %>">
+      <img src="<%= relative_url '/images/logo.svg' %>" alt="" width="36" height="36" />
+      <span><%= @metadata.title %></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="<%= relative_url '/#about' %>">About</a></li>
+      <li><a href="<%= relative_url '/#values' %>">Values</a></li>
+      <li><a href="<%= relative_url '/#meetups' %>">Meetups</a></li>
+      <li><a href="<%= relative_url '/#speak' %>">Give a talk</a></li>
+    </ul>
+    <a class="btn btn-small btn-primary" href="<%= @metadata.join_url %>">Join us</a>
+  </nav>
+</header>

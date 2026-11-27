@@ -1,0 +1,32 @@
+<article class="<%= classes %>">
+  <div class="date-badge" aria-hidden="true">
+    <span class="date-month"><%= month %></span>
+    <span class="date-day"><%= day %></span>
+  </div>
+  <div class="meetup-body">
+    <% if @featured %><p class="eyebrow">Next meetup</p><% end %>
+    <h3><%= @meetup.title %></h3>
+    <p class="meetup-meta">
+      <time datetime="<%= @meetup.date.iso8601 %>"><%= full_date %></time><% if @meetup.time %> · <%= @meetup.time %><% end %>
+      <% if @meetup.venue %><br /><%= @meetup.venue %><% if @meetup.address %>, <%= @meetup.address %><% end %><% end %>
+    </p>
+    <% if @meetup.description %><p><%= @meetup.description %></p><% end %>
+
+    <% if @meetup.talks.any? %>
+      <ul class="talks">
+        <% @meetup.talks.each do |talk| %>
+          <li>
+            <% if talk.link %><a href="<%= talk.link %>"><%= talk.title %></a><% else %><%= talk.title %><% end %>
+            <span class="muted">by <%= talk.speaker %></span>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <% if @meetup.upcoming? %>
+      <a class="btn btn-primary" href="<%= rsvp_url %>">RSVP</a>
+    <% elsif @meetup.recap_url %>
+      <a class="text-link" href="<%= @meetup.recap_url %>">Recap &amp; slides →</a>
+    <% end %>
+  </div>
+</article>

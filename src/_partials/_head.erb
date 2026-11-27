@@ -1,0 +1,29 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<% resource_title = strip_html(strip_newlines(title.to_s)) %>
+<% full_title = resource_title.empty? || resource_title == "Index" ? "#{metadata.title}: #{metadata.tagline}" : "#{resource_title} | #{metadata.title}" %>
+<% share_image = absolute_url("/images/og-image.png") %>
+<title><%= full_title %></title>
+<meta name="description" content="<%= metadata.description %>" />
+
+<%# Social sharing previews (Facebook, LinkedIn, Slack, Discord, X, Bluesky, Mastodon...) %>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="<%= metadata.title %>" />
+<meta property="og:title" content="<%= full_title %>" />
+<meta property="og:description" content="<%= metadata.description %>" />
+<meta property="og:url" content="<%= absolute_url(resource.relative_url) %>" />
+<meta property="og:image" content="<%= share_image %>" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AI Web Dev: a friendly meetup for building web apps with AI" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="<%= share_image %>" />
+<meta name="theme-color" content="#cc342d" />
+
+<link rel="icon" href="<%= relative_url '/images/logo.svg' %>" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" />
+<link rel="stylesheet" href="<%= asset_path :css %>" />
+<script src="<%= asset_path :js %>" defer></script>
+<%= live_reload_dev_js %>

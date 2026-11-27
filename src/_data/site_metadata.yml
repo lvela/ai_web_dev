@@ -1,0 +1,19 @@
+# Site-wide settings, available in templates as site.metadata.*
+# The wording here comes from ABOUT.md, so keep the two in sync.
+
+title: AI Web Dev
+tagline: Nobody has this figured out yet. Let's figure it out together.
+description: >-
+  A friendly meetup for people building web apps with AI. Share what you've
+  learned, swap the patterns that work, and be nice. Ruby roots, big tent.
+
+city: "Your City" # TODO: e.g. "Portland, OR"
+cadence: Monthly # TODO: if not monthly
+
+# Links. Leave one blank ("") to hide its button.
+join_url: "https://www.meetup.com/" # TODO: Meetup / Luma group page
+chat_url: "" # TODO: Discord / Slack invite
+speak_url: "mailto:hello@example.com?subject=I%27d%20like%20to%20give%20a%20talk" # TODO: form or email
+email: hello@example.com # TODO
+
+former_name: "our Ruby meetup" # TODO: e.g. "Portland Ruby Brigade"

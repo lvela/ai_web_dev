@@ -1,0 +1,33 @@
+# ─────────────────────────────────────────────────────────────
+#  Meetups: the file you'll edit most.
+#
+#  Convention over configuration: add an entry with a date and the
+#  site puts it under "Upcoming" or "Past" for you. Order doesn't matter.
+#
+#  Fields (only title + date are required):
+#    title, date (YYYY-MM-DD), time, venue, address, description,
+#    rsvp_url (falls back to the group's join_url), recap_url,
+#    talks: [{ speaker, title, link }]
+# ─────────────────────────────────────────────────────────────
+
+- title: "Kickoff: What I learned building with AI"
+  date: 2027-01-14 # TODO
+  time: "6:30 PM" # TODO
+  venue: "Venue TBA" # TODO
+  description: >-
+    Our first meetup as AI Web Dev! Lightning demos, a pattern swap, and a chance
+    to meet the folks working out the same things you are. Bring something you
+    learned, no matter how small.
+  talks: []
+  # rsvp_url: https://www.meetup.com/your-group/events/123
+
+# Add your past Ruby meetups here too. They're part of the story.
+# - title: "Ruby meetup: Hotwire deep dive"
+#   date: 2026-10-09
+#   venue: "Somewhere Cool"
+#   description: "From our Ruby meetup days."
+#   recap_url: https://...
+#   talks:
+#     - speaker: "Name"
+#       title: "Talk title"
+#       link: https://slides...
