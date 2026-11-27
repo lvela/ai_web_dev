@@ -27,24 +27,17 @@ page_class: home
         </a>
         <a class="btn btn-secondary btn-large" href="#speak">Give a 5-minute talk</a>
       </div>
-      <p class="hero-note muted">Free. Beginners welcome. Skeptics too.</p>
+      <p class="hero-note muted">
+        📍 <a href="<%= m.venue_map_url %>"><%= m.venue %></a>, <%= m.venue_area %>
+        <br />Free. Beginners welcome. Skeptics too.
+      </p>
     </div>
 
-    <div class="hero-art" aria-hidden="true">
-      <div class="terminal">
-        <div class="terminal-bar"><span></span><span></span><span></span><em>~/ai-web-dev</em></div>
-<pre><code><span class="prompt">$</span> ai "how do I get better at building with AI?"
-
-<span class="reply">Honestly? Hang out with other people doing it.</span>
-
-  <span class="num">1.</span> Show what you built
-  <span class="num">2.</span> Steal the good patterns
-  <span class="num">3.</span> Admit what broke
-  <span class="num">4.</span> Be nice <span class="cursor">▍</span></code></pre>
-      </div>
-      <span class="sticker sticker-1">MINASWAN ❤️</span>
-      <span class="sticker sticker-2">💎 Ruby roots</span>
-      <span class="sticker sticker-3">⛺ Big tent</span>
+    <div class="hero-art">
+      <img class="hero-logo" src="<%= relative_url '/images/logo.png' %>" alt="AI Web Dev logo: a friendly robot flashing a peace sign over a browser window" width="772" height="800" />
+      <span class="sticker sticker-1" aria-hidden="true">MINASWAN ❤️</span>
+      <span class="sticker sticker-2" aria-hidden="true">💎 Ruby roots</span>
+      <span class="sticker sticker-3" aria-hidden="true">⛺ Big tent</span>
     </div>
   </div>
 </section>

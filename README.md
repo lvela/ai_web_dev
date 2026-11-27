@@ -28,6 +28,8 @@ bin/bridgetown start  # http://localhost:4000, with live reload
 | Change the look | `frontend/styles/index.css` |
 | Change the code of conduct | `src/conduct.md` |
 | Regenerate the social share image | edit `design/og-image.html`, then `bundle exec rake og_image` |
+| Rebuild the logo from the original artwork | `python3 design/recolor_logo.py` |
+| Rebuild the favicons and nav icon | `python3 design/make_icons.py` (shapes in `design/icons/`) |
 
 Meetups need only a `title` and `date`. Order doesn't matter: the `Meetup` model
 (`models/meetup.rb`) sorts them and splits them into upcoming and past. The site

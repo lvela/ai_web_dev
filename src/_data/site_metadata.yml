@@ -5,10 +5,16 @@ title: AI Web Dev
 tagline: Nobody has this figured out yet. Let's figure it out together.
 description: >-
   A friendly meetup for people building web apps with AI. Share what you've
-  learned, swap the patterns that work, and be nice. Ruby roots, big tent.
+  learned, swap the patterns that work, and be nice. Ruby roots, big tent. San Antonio, TX.
 
-city: "Your City" # TODO: e.g. "Portland, OR"
+city: San Antonio, TX
 cadence: Monthly # TODO: if not monthly
+
+# Where we usually meet. Every meetup uses this unless it sets its own venue/address.
+venue: Geekdom
+venue_area: downtown San Antonio
+venue_address: "110 E Houston St, 3rd Floor, San Antonio, TX 78205"
+venue_map_url: "https://www.google.com/maps/search/?api=1&query=Geekdom%2C+110+E+Houston+St%2C+San+Antonio%2C+TX+78205"
 
 # Links. Leave one blank ("") to hide its button.
 join_url: "https://www.meetup.com/" # TODO: Meetup / Luma group page

@@ -25,8 +25,10 @@ class Meetup
     @title       = attrs.fetch("title")
     @date        = Date.parse(attrs.fetch("date").to_s)
     @time        = attrs["time"]
-    @venue       = attrs["venue"]
-    @address     = attrs["address"]
+    # Convention: meetups happen at the default venue unless they say otherwise.
+    defaults     = Bridgetown::Current.site.metadata
+    @venue       = presence(attrs["venue"]) || defaults.venue
+    @address     = presence(attrs["address"]) || (attrs["venue"] ? nil : defaults.venue_address)
     @description = attrs["description"]
     @rsvp_url    = presence(attrs["rsvp_url"])
     @recap_url   = presence(attrs["recap_url"])
@@ -34,6 +36,12 @@ class Meetup
       t = t.to_h.transform_keys(&:to_s)
       Talk.new(speaker: t["speaker"], title: t["title"], link: presence(t["link"]))
     end
+  end
+
+  def map_url
+    return unless address
+
+    "https://www.google.com/maps/search/?api=1&query=#{URI.encode_www_form_component([venue, address].compact.join(", "))}"
   end
 
   def upcoming? = date >= Date.today

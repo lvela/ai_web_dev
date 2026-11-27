@@ -9,10 +9,12 @@ event descriptions all come from here. Change it here first.
 
 > **A friendly meetup for people building web apps with AI. Share what you've learned, steal good ideas, be nice.**
 
+📍 Monthly at **Geekdom**, 110 E Houston St, 3rd Floor, downtown San Antonio, TX.
+
 ## The short pitch (about 50 words)
 
 Everyone is still working out how to build with AI. Nobody has it all figured out,
-so we compare notes. AI Web Dev is a monthly meetup where developers of every stack
+so we compare notes. AI Web Dev is a monthly meetup in downtown San Antonio where developers of every stack
 and experience level demo what they built, share the patterns that worked, own up to
 the ones that didn't, and get a little better together.
 
@@ -100,10 +102,10 @@ are especially welcome. Five minutes is plenty.
 ## Copy for social media
 
 **Bio (under 160 characters):**
-> Friendly meetup for building web apps with AI. Share what you've learned, swap patterns, be nice. Ruby roots, big tent. 🛠️🤖❤️
+> Friendly San Antonio meetup for building web apps with AI. Share what you've learned, swap patterns, be nice. Ruby roots, big tent. 🤖❤️
 
 **Meetup.com / LinkedIn group description:**
-> We're all still working out how to build with AI, so let's compare notes. AI Web Dev is a welcoming monthly meetup for developers of every stack and level. Expect short demos, a swap of the conventions and prompts that work, honest stories about what broke, and good people. Born from a Ruby meetup, we carry forward its values: be nice (MINASWAN), optimize for developer happiness, convention over configuration, exalt beautiful code, and push up a big tent. Newcomers and first-time speakers are especially welcome.
+> We're all still working out how to build with AI, so let's compare notes. AI Web Dev is a welcoming monthly meetup at Geekdom in downtown San Antonio for developers of every stack and level. Expect short demos, a swap of the conventions and prompts that work, honest stories about what broke, and good people. Born from a Ruby meetup, we carry forward its values: be nice (MINASWAN), optimize for developer happiness, convention over configuration, exalt beautiful code, and push up a big tent. Newcomers and first-time speakers are especially welcome.
 
 **Launch announcement post:**
 > 🎉 Our Ruby meetup is growing up. Meet **AI Web Dev**.
@@ -112,7 +114,7 @@ are especially welcome. Five minutes is plenty.
 >
 > We'll demo what we've built, swap the patterns that actually work, and be honest about what doesn't. Nobody has this figured out yet, so let's figure it out together.
 >
-> First meetup: [DATE] at [VENUE]. RSVP 👉 [LINK]
+> First meetup: [DATE] at Geekdom (110 E Houston St, 3rd Floor, downtown San Antonio). RSVP 👉 [LINK]
 
 **Taglines to rotate:**
 - *Nobody has this figured out yet. Let's figure it out together.*

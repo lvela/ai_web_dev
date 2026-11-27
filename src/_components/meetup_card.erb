@@ -9,6 +9,7 @@
     <p class="meetup-meta">
       <time datetime="<%= @meetup.date.iso8601 %>"><%= full_date %></time><% if @meetup.time %> · <%= @meetup.time %><% end %>
       <% if @meetup.venue %><br /><%= @meetup.venue %><% if @meetup.address %>, <%= @meetup.address %><% end %><% end %>
+      <% if @meetup.map_url && @meetup.upcoming? %><br /><a class="map-link" href="<%= @meetup.map_url %>">Map &amp; directions →</a><% end %>
     </p>
     <% if @meetup.description %><p><%= @meetup.description %></p><% end %>
 

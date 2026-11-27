@@ -5,7 +5,8 @@
 #  site puts it under "Upcoming" or "Past" for you. Order doesn't matter.
 #
 #  Fields (only title + date are required):
-#    title, date (YYYY-MM-DD), time, venue, address, description,
+#    title, date (YYYY-MM-DD), time, description,
+#    venue, address (default to Geekdom from site_metadata.yml; set both to override),
 #    rsvp_url (falls back to the group's join_url), recap_url,
 #    talks: [{ speaker, title, link }]
 # ─────────────────────────────────────────────────────────────
@@ -13,7 +14,6 @@
 - title: "Kickoff: What I learned building with AI"
   date: 2027-01-14 # TODO
   time: "6:30 PM" # TODO
-  venue: "Venue TBA" # TODO
   description: >-
     Our first meetup as AI Web Dev! Lightning demos, a pattern swap, and a chance
     to meet the folks working out the same things you are. Bring something you
