@@ -11,33 +11,51 @@ page_class: home
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="chip"><span class="dot"></span> <%= m.cadence %> meetup · <%= m.city %></p>
+      <% unless next_meetup %>
+        <p class="chip"><span class="dot"></span> <%= m.cadence %> meetup · <%= m.city %></p>
+      <% end %>
       <h1>
         Building web apps with AI?
         <span class="highlight">Nobody has it figured out yet.</span>
       </h1>
       <p class="lede">
-        <strong>AI Web Dev</strong> is a friendly meetup where developers of every stack and
-        experience level come to share what they've learned, swap the patterns that work,
-        and figure out the rest together.
+        <strong>AI Web Dev</strong> is a friendly <%= m.city.split(",").first %> meetup where developers
+        of every stack and experience level share what they've learned, swap the patterns that work, and figure
+        out the rest together. Beginners welcome. Skeptics too.
       </p>
-      <div class="actions">
-        <a class="btn btn-primary btn-large" href="<%= next_meetup&.rsvp_url || m.join_url %>">
-          <%= next_meetup ? "RSVP for #{next_meetup.date.strftime('%b %-d')}" : "Join the group" %>
-        </a>
-        <a class="btn btn-secondary btn-large" href="#speak">Give a 5-minute talk</a>
-      </div>
-      <p class="hero-note muted">
-        📍 <a href="<%= m.venue_map_url %>"><%= m.venue %></a>, <%= m.venue_area %>
-        <br />Free. Beginners welcome. Skeptics too.
-      </p>
+
+      <% if next_meetup %>
+        <div class="next-up">
+          <div class="date-badge" aria-hidden="true">
+            <span class="date-month"><%= next_meetup.date.strftime("%b") %></span>
+            <span class="date-day"><%= next_meetup.date.day %></span>
+          </div>
+          <div class="next-up-body">
+            <p class="eyebrow">Next meetup · Free</p>
+            <p class="next-up-title"><%= next_meetup.title %></p>
+            <p class="next-up-meta">
+              <time datetime="<%= next_meetup.date.iso8601 %>"><%= next_meetup.date.strftime("%a, %b %-d") %></time><% if next_meetup.time %> · <%= next_meetup.time %><% end %>
+              · <span class="nowrap">📍 <% if next_meetup.map_url %><a href="<%= next_meetup.map_url %>" title="<%= next_meetup.address %>"><%= next_meetup.venue %></a><% else %><%= next_meetup.venue %><% end %></span>
+            </p>
+          </div>
+          <a class="btn btn-primary btn-large next-up-rsvp" href="<%= next_meetup.rsvp_url || m.join_url %>">RSVP</a>
+        </div>
+      <% else %>
+        <div class="actions">
+          <a class="btn btn-primary btn-large" href="<%= m.join_url %>">Join the group</a>
+        </div>
+        <p class="hero-note">
+          📍 <a href="<%= m.venue_map_url %>"><%= m.venue %></a>, <%= m.venue_address %>
+        </p>
+      <% end %>
+      <p class="hero-talk"><a class="text-link hero-talk-link" href="#speak">Got something to share? Give a 5-minute talk →</a></p>
     </div>
 
     <div class="hero-art">
-      <img class="hero-logo" src="<%= relative_url '/images/logo.png' %>" alt="AI Web Dev logo: a friendly robot flashing a peace sign over a browser window" width="772" height="800" />
-      <span class="sticker sticker-1" aria-hidden="true">MINASWAN ❤️</span>
-      <span class="sticker sticker-2" aria-hidden="true">💎 Ruby roots</span>
-      <span class="sticker sticker-3" aria-hidden="true">⛺ Big tent</span>
+      <img class="hero-logo" src="<%= relative_url '/images/logo-mark.png' %>" alt="AI Web Dev mascot: a friendly robot flashing a peace sign over a browser window" width="697" height="800" />
+      <span class="sticker sticker-1" aria-hidden="true">Free 🍕</span>
+      <span class="sticker sticker-2" aria-hidden="true">Any stack</span>
+      <span class="sticker sticker-3" aria-hidden="true">Beginners welcome 👋</span>
     </div>
   </div>
 </section>

@@ -4,6 +4,7 @@
 
 Input:  design/logo-original.png  (pink #FC026D / black / white)
 Output: src/images/logo.png       full logo with "AI Web Dev" text, transparent background
+        src/images/logo-mark.png  robot and window only (no text), for the homepage hero
         (the favicon and nav icons come from design/make_icons.py)
 
 Each pixel is treated as a blend of the three source colors (white, black, pink)
@@ -165,6 +166,19 @@ def main():
     full.thumbnail((800, 800), Image.LANCZOS)
     full.save(OUT / "logo.png", optimize=True)
     print("wrote logo.png")
+
+    # Mark only: everything above the transparent gap that separates the art from the text.
+    full_rgba = Image.fromarray(rgba, "RGBA")
+    full_rgba = full_rgba.crop(full_rgba.getbbox())
+    a = np.array(full_rgba)[..., 3]
+    empty = ~(a > 10).any(axis=1)
+    first_ink = int(np.argmin(empty))
+    gap = first_ink + int(np.argmax(empty[first_ink:]))  # first transparent row below the art
+    mark = full_rgba.crop((0, 0, full_rgba.width, gap))
+    mark = mark.crop(mark.getbbox())
+    mark.thumbnail((800, 800), Image.LANCZOS)
+    mark.save(OUT / "logo-mark.png", optimize=True)
+    print(f"wrote logo-mark.png {mark.size}")
 
 
 if __name__ == "__main__":

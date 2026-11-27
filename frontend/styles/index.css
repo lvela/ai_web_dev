@@ -265,14 +265,14 @@ code {
 /* ── Hero ──────────────────────────────────────────────── */
 
 .hero {
-  padding-block: clamp(3rem, 8vw, 6rem) clamp(3rem, 7vw, 5rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3rem, 6vw, 4.5rem);
   overflow: hidden;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: clamp(2rem, 5vw, 4rem);
+  grid-template-columns: 1.5fr 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
   align-items: center;
 }
 
@@ -289,7 +289,9 @@ code {
   margin-bottom: 1.5rem;
 }
 
+
 .dot {
+  flex: none;
   width: 0.6rem;
   height: 0.6rem;
   border-radius: 50%;
@@ -302,9 +304,72 @@ code {
   color: var(--ruby);
 }
 
-.hero-note {
-  margin-top: 1rem;
+.hero h1 {
+  font-size: clamp(2.4rem, 4.6vw, 4rem);
+}
+
+/* Next meetup ticket: the date, the details and the RSVP in one place. */
+.next-up {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  max-width: 600px;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--ruby);
+  padding: 1.1rem 1.25rem;
+}
+
+.next-up .eyebrow {
+  margin-bottom: 0.2rem;
+}
+
+.next-up-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.35rem;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.next-up-meta {
   font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .next-up {
+    grid-template-columns: auto 1fr;
+  }
+
+  .next-up-rsvp {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+}
+
+.hero-talk {
+  margin: 1.5rem 0 0;
+}
+
+.hero-talk-link {
+  color: var(--ink);
+  text-decoration-color: var(--ruby);
+}
+
+.hero-note {
+  margin-top: 1.25rem;
+  font-weight: 600;
 }
 
 .hero-art {
