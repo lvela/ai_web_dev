@@ -112,12 +112,12 @@ are especially welcome. Five minutes is plenty.
 >
 > Same friendly people, bigger tent. Whatever you build with (Rails, React, Laravel, Django, or something you vibe-coded last weekend), if you're building for the web with AI, come hang out.
 >
-> We'll demo what we've built, swap the patterns that actually work, and be honest about what doesn't. Nobody has this figured out yet, so let's figure it out together.
+> We'll demo what we've built, swap the patterns that actually work, and be honest about what doesn't. Nobody has it all figured out, so let's figure it out together.
 >
 > First meetup: [DATE] at Geekdom (110 E Houston St, 3rd Floor, downtown San Antonio). RSVP 👉 [LINK]
 
 **Taglines to rotate:**
-- *Nobody has this figured out yet. Let's figure it out together.*
+- *Nobody has it all figured out. Let's figure it out together.*
 - *Build with AI. Learn out loud. Be nice.*
 - *Ruby roots. Big tent. Happy developers.*
 - *Bring what you learned. Leave with what we learned.*

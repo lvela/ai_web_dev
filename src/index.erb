@@ -163,7 +163,7 @@ page_class: home
       <p class="lede">If you build things for the web and you're curious about AI, there's a seat for you.</p>
     </div>
     <ul class="tent" aria-label="People who come to AI Web Dev">
-      <li>Rubyists 💎</li>
+      <li>Rubyists <img class="inline-icon" src="<%= relative_url '/images/ruby.svg' %>" alt="" width="20" height="20" /></li>
       <li>JavaScript &amp; TypeScript folks</li>
       <li>Pythonistas 🐍</li>
       <li>PHP &amp; Laravel devs</li>
@@ -181,6 +181,7 @@ page_class: home
 </section>
 
 <%# ── Meetups ─────────────────────────────────────────── %>
+<% if m.show_meetups %>
 <section id="meetups" class="section section-tinted">
   <div class="container">
     <div class="section-head">
@@ -214,6 +215,7 @@ page_class: home
     <% end %>
   </div>
 </section>
+<% end %>
 
 <%# ── Speak ───────────────────────────────────────────── %>
 <section id="speak" class="section">
@@ -236,7 +238,7 @@ page_class: home
 <%# ── Roots ───────────────────────────────────────────── %>
 <section id="roots" class="section">
   <div class="container roots">
-    <span class="roots-gem" aria-hidden="true">💎</span>
+    <span class="roots-gem" aria-hidden="true"><img src="<%= relative_url '/images/ruby.svg' %>" alt="" width="56" height="56" /></span>
     <div>
       <h2>Our roots</h2>
       <p>

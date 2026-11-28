@@ -2,7 +2,7 @@
 # The wording here comes from ABOUT.md, so keep the two in sync.
 
 title: AI Web Dev
-tagline: Nobody has this figured out yet. Let's figure it out together.
+tagline: Nobody has it all figured out. Let's figure it out together.
 description: >-
   A friendly meetup for people building web apps with AI. Share what you've
   learned, swap the patterns that work, and be nice. Ruby roots, big tent. San Antonio, TX.
@@ -16,10 +16,14 @@ venue_area: downtown San Antonio
 venue_address: "110 E Houston St, 3rd Floor, San Antonio, TX 78205"
 venue_map_url: "https://www.google.com/maps/search/?api=1&query=Geekdom%2C+110+E+Houston+St%2C+San+Antonio%2C+TX+78205"
 
+# Show the "Meetups" section on the home page and its nav link. Hidden until
+# meetup details are settled; the hero still shows the next meetup either way.
+show_meetups: false
+
 # Links. Leave one blank ("") to hide its button.
 join_url: "https://www.meetup.com/" # TODO: Meetup / Luma group page
 chat_url: "" # TODO: Discord / Slack invite
 speak_url: "mailto:hello@example.com?subject=I%27d%20like%20to%20give%20a%20talk" # TODO: form or email
 email: hello@example.com # TODO
 
-former_name: "our Ruby meetup" # TODO: e.g. "Portland Ruby Brigade"
+former_name: "SA Ruby Coders"

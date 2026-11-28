@@ -604,6 +604,14 @@ code {
 .tent li:nth-child(4n + 2) { transform: rotate(1deg); }
 .tent li:nth-child(4n + 3) { transform: rotate(-0.5deg); }
 
+/* Small image icons that sit in a line of text like an emoji would. */
+.inline-icon {
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.25em;
+}
+
 .tent .tent-highlight {
   background: var(--sun);
 }
@@ -763,6 +771,11 @@ code {
   border-radius: 50%;
   box-shadow: var(--shadow);
   transform: rotate(-8deg);
+}
+
+.roots-gem img {
+  width: 3.5rem;
+  height: 3.5rem;
 }
 
 .roots p {
