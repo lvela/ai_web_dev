@@ -25,5 +25,7 @@ join_url: "https://www.meetup.com/" # TODO: Meetup / Luma group page
 chat_url: "" # TODO: Discord / Slack invite
 speak_url: "mailto:hello@example.com?subject=I%27d%20like%20to%20give%20a%20talk" # TODO: form or email
 email: hello@example.com # TODO
+# Code of conduct reports. Forward it to every organizer, so it doesn't depend on one person.
+conduct_email: conduct@aiwebdev.example.com # TODO: real domain + set up forwarding
 
 former_name: "SA Ruby Coders"

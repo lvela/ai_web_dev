@@ -3,29 +3,28 @@ layout: page
 title: Code of Conduct
 ---
 
-**Short version:** Matz is nice, so we are nice. 💎
+**Short version:** Matz is nice, so we are nice. <img class="inline-icon" src="<%= relative_url '/images/ruby.svg' %>" alt="" width="20" height="20" />
 
-AI Web Dev should be a welcoming, harassment-free place for everyone, whatever your
-experience level, stack, gender, gender identity and expression, sexual orientation,
-disability, appearance, body size, race, ethnicity, age, religion, or nationality.
+AI Web Dev follows the
+[DEVSA Code of Conduct](https://www.devsa.community/code-of-conduct). It applies at our
+meetups and in our online spaces. Everyone should feel welcome and safe from harassment,
+whatever their experience level or background.
 
-## Ground rules
+## Reporting a problem
 
-1. **Be nice.** Assume good intent. No question is too basic.
-2. **Share generously and give credit.** If you learned it from someone, say so.
-3. **Critique ideas and code, never people.** Being an AI enthusiast or an AI skeptic are both fine.
-4. **Make room.** Leave space for others to talk, especially people who haven't spoken yet.
-5. **Respect privacy.** Ask before photographing people or sharing what they said publicly.
+If anyone is in immediate danger, call 911 first.
 
-## Not okay
+You can report a problem to any of these people:
 
-Harassment, discriminatory jokes or language, sexual imagery, intimidation, or unwelcome
-attention of any kind, in person or online. If someone asks you to stop, stop.
+- **At a meetup:** tell an organizer or a DEVSA team member or volunteer.
+- **AI Web Dev:** email Louis Vela, the organizer, at
+  [<%= site.metadata.conduct_email %>](mailto:<%= site.metadata.conduct_email %>?subject=Code%20of%20conduct%20report).
+- **DEVSA:** email Jesse Hernandez at
+  [jesse@devsanantonio.com](mailto:jesse@devsanantonio.com?subject=Code%20of%20conduct%20report).
+  You can find more ways to reach DEVSA in their
+  [code of conduct](https://www.devsa.community/code-of-conduct).
 
-## Need help?
+If your report involves an AI Web Dev organizer, contact DEVSA directly.
 
-Talk to an organizer at any meetup, or email
-[<%= site.metadata.email %>](mailto:<%= site.metadata.email %>). We'll listen, keep it
-confidential, and act. Anyone who breaks these rules may be asked to leave.
-
-<!-- TODO: consider adopting a fuller code like the Contributor Covenant and naming specific organizer contacts. -->
+We keep reports confidential, and we act on them. Anyone who breaks the code may be asked
+to leave.
