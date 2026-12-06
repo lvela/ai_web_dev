@@ -45,12 +45,14 @@ page_class: home
               </p>
             <% end %>
           </div>
-          <a class="btn btn-primary btn-large next-up-rsvp" href="<%= next_meetup.rsvp_url || m.join_url %>">RSVP</a>
+          <% if next_meetup.rsvp_url %><a class="btn btn-primary btn-large next-up-rsvp" href="<%= next_meetup.rsvp_url %>">RSVP</a><% end %>
         </div>
       <% else %>
-        <div class="actions">
-          <a class="btn btn-primary btn-large" href="<%= m.join_url %>">Join the group</a>
-        </div>
+        <% if m.join_url.to_s != "" %>
+          <div class="actions">
+            <a class="btn btn-primary btn-large" href="<%= m.join_url %>">Join the group</a>
+          </div>
+        <% end %>
         <p class="hero-note">
           📍 <a href="<%= m.venue_map_url %>"><%= m.venue %></a>, <%= m.venue_address %>
         </p>
@@ -190,14 +192,16 @@ page_class: home
     <% if upcoming.any? %>
       <div class="meetup-list">
         <% upcoming.each_with_index do |meetup, i| %>
-          <%= render MeetupCard.new(meetup:, join_url: m.join_url, featured: i.zero?) %>
+          <%= render MeetupCard.new(meetup:, featured: i.zero?) %>
         <% end %>
       </div>
     <% else %>
       <div class="card empty">
         <h3>The next meetup is being planned 🗓️</h3>
-        <p>Join the group and you'll be the first to know.</p>
-        <a class="btn btn-primary" href="<%= m.join_url %>">Join the group</a>
+        <% if m.join_url.to_s != "" %>
+          <p>Join the group and you'll be the first to know.</p>
+          <a class="btn btn-primary" href="<%= m.join_url %>">Join the group</a>
+        <% end %>
       </div>
     <% end %>
 
@@ -205,7 +209,7 @@ page_class: home
     <% if past.any? %>
       <div class="meetup-list meetup-list-past">
         <% past.each do |meetup| %>
-          <%= render MeetupCard.new(meetup:, join_url: m.join_url) %>
+          <%= render MeetupCard.new(meetup:) %>
         <% end %>
       </div>
     <% else %>
@@ -283,10 +287,12 @@ page_class: home
         nice") and <a href="https://rubyonrails.org/doctrine">the Rails Doctrine</a>. You don't need
         to have written a line of Ruby to share them.
       </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="<%= m.join_url %>">Join the group</a>
-        <% if m.chat_url.to_s != "" %><a class="btn btn-secondary" href="<%= m.chat_url %>">Join the chat</a><% end %>
-      </div>
+      <% if m.join_url.to_s != "" || m.chat_url.to_s != "" %>
+        <div class="actions">
+          <% if m.join_url.to_s != "" %><a class="btn btn-primary" href="<%= m.join_url %>">Join the group</a><% end %>
+          <% if m.chat_url.to_s != "" %><a class="btn btn-secondary" href="<%= m.chat_url %>">Join the chat</a><% end %>
+        </div>
+      <% end %>
     </div>
   </div>
 </section>

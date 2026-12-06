@@ -99,7 +99,7 @@ are especially welcome. Five minutes is plenty.
 **Bio (under 160 characters):**
 > Friendly San Antonio meetup for building web apps with AI. Share what you've learned, swap patterns, be nice. Every stack welcome. 🤖❤️
 
-**Meetup.com / LinkedIn group description:**
+**Group description (DEVSA, Luma, LinkedIn):**
 > We're all still working out how to build with AI, so let's compare notes. AI Web Dev is a welcoming monthly meetup at Geekdom in downtown San Antonio for developers of every stack and level. Expect short demos, a swap of the conventions and prompts that work, honest stories about what broke, and good people. What we value: be nice, everyone has something to teach, share what works, and care about the craft. Newcomers and first-time speakers are especially welcome.
 
 **Launch announcement post:**

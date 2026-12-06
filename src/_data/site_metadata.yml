@@ -8,7 +8,7 @@ description: >-
   learned, swap the patterns that work, and be nice. Every stack welcome. San Antonio, TX.
 
 city: San Antonio, TX
-cadence: Monthly # TODO: if not monthly
+cadence: Monthly
 
 # Where we usually meet. Every meetup uses this unless it sets its own venue/address.
 venue: Geekdom
@@ -29,7 +29,7 @@ devsa_url: https://www.devsa.community
 show_meetups: false
 
 # Links. Leave one blank ("") to hide its button.
-join_url: "https://www.meetup.com/" # TODO: Meetup / Luma group page
+join_url: "" # Hidden until "join" means something. Likely a Luma calendar.
 chat_url: "" # TODO: Discord / Slack invite
 speak_url: "mailto:hello@aiwebdev.org?subject=I%27d%20like%20to%20give%20a%20talk" # TODO: form or email
 email: hello@aiwebdev.org # TODO: create the address (or alias it to louis@)

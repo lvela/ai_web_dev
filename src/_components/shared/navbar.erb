@@ -12,6 +12,6 @@
       <% end %>
       <li><a href="<%= relative_url '/#speak' %>">Give a talk</a></li>
     </ul>
-    <a class="btn btn-small btn-primary" href="<%= @metadata.join_url %>">Join us</a>
+    <% if @metadata.join_url.to_s != "" %><a class="btn btn-small btn-primary" href="<%= @metadata.join_url %>">Join us</a><% end %>
   </nav>
 </header>

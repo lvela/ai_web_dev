@@ -24,7 +24,7 @@
       </ul>
     <% end %>
 
-    <% if @meetup.upcoming? %>
+    <% if @meetup.upcoming? && rsvp_url %>
       <a class="btn btn-primary" href="<%= rsvp_url %>">RSVP</a>
     <% elsif @meetup.recap_url %>
       <a class="text-link" href="<%= @meetup.recap_url %>">Recap &amp; slides →</a>
