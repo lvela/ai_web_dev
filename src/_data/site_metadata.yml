@@ -31,10 +31,10 @@ show_meetups: false
 # Links. Leave one blank ("") to hide its button.
 join_url: "" # Hidden until "join" means something. Likely a Luma calendar.
 chat_url: "" # TODO: Discord / Slack invite
-speak_url: "mailto:hello@aiwebdev.org?subject=I%27d%20like%20to%20give%20a%20talk" # TODO: form or email
-email: hello@aiwebdev.org # TODO: create the address (or alias it to louis@)
+speak_url: "mailto:hello@aiwebdev.org?subject=I%27d%20like%20to%20give%20a%20talk"
+email: hello@aiwebdev.org
 # Code of conduct reports. Forward it to every organizer, so it doesn't depend on one person.
-conduct_email: conduct@aiwebdev.org # TODO: create the address and forward it to every organizer
+conduct_email: conduct@aiwebdev.org
 
 # Who runs the group, shown on the home page. Add a person here once they've agreed
 # to be listed. Photos go in src/images/ as square images, metadata stripped.
