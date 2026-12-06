@@ -3,6 +3,7 @@
     <div>
       <p class="footer-brand"><span class="footer-badge"><img src="<%= relative_url '/images/robot-head.svg' %>" alt="" width="38" height="38" /></span> <%= metadata.title %></p>
       <p class="muted"><%= metadata.tagline %></p>
+      <% if metadata.devsa_url %><p class="muted">Part of the <a href="<%= metadata.devsa_url %>">DEVSA</a> community.</p><% end %>
     </div>
     <ul class="footer-links">
       <li><a href="<%= metadata.join_url %>">Join the group</a></li>

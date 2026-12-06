@@ -8,17 +8,25 @@
 #    title, date (YYYY-MM-DD), time, description,
 #    venue, address (default to Geekdom from site_metadata.yml; set both to override),
 #    rsvp_url (falls back to the group's join_url), recap_url,
-#    talks: [{ speaker, title, link }]
+#    talks: [{ speaker, title, link }],
+#    agenda: [{ time, item }] (shown on the homepage for the next meetup)
 # ─────────────────────────────────────────────────────────────
 
 - title: "Kickoff: What I learned building with AI"
-  date: 2027-01-14 # TODO
+  date: 2027-01-28 # TODO
   time: "6:30 PM" # TODO
   description: >-
     Our first meetup as AI Web Dev! Lightning demos, a pattern swap, and a chance
     to meet the folks working out the same things you are. Bring something you
     learned, no matter how small.
   talks: []
+  agenda:
+    - { time: "6:15", item: "Doors open" }
+    - { time: "6:30", item: "Welcome" }
+    - { time: "6:40", item: "Talk 1 (TBD)" }
+    - { time: "6:55", item: "Talk 2 (TBD)" }
+    - { time: "7:10", item: "Mingle and share" }
+    - { time: "7:30", item: "Wrap up" }
   # rsvp_url: https://www.meetup.com/your-group/events/123
 
 # Add your past Ruby meetups here too. They're part of the story.

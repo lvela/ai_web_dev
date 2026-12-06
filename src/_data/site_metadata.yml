@@ -15,6 +15,14 @@ venue: Geekdom
 venue_area: downtown San Antonio
 venue_address: "110 E Houston St, 3rd Floor, San Antonio, TX 78205"
 venue_map_url: "https://www.google.com/maps/search/?api=1&query=Geekdom%2C+110+E+Houston+St%2C+San+Antonio%2C+TX+78205"
+# How to find the room. Shown in the hero under the address.
+venue_directions: "Enter on Houston St, elevator to the 3rd floor"
+# Parking note, linked to the garage's map. Free on Thursdays after 5 PM (Downtown Thursday).
+venue_parking: "Free parking at City Tower Garage after 5 PM"
+venue_parking_url: "https://maps.google.com/?cid=914275600471472804" # City Tower Parking Garage
+
+# DEVSA, the San Antonio tech nonprofit we're part of. Linked from the footer and the organizers section.
+devsa_url: https://www.devsa.community
 
 # Show the "Meetups" section on the home page and its nav link. Hidden until
 # meetup details are settled; the hero still shows the next meetup either way.
@@ -23,9 +31,21 @@ show_meetups: false
 # Links. Leave one blank ("") to hide its button.
 join_url: "https://www.meetup.com/" # TODO: Meetup / Luma group page
 chat_url: "" # TODO: Discord / Slack invite
-speak_url: "mailto:hello@example.com?subject=I%27d%20like%20to%20give%20a%20talk" # TODO: form or email
-email: hello@example.com # TODO
+speak_url: "mailto:hello@aiwebdev.org?subject=I%27d%20like%20to%20give%20a%20talk" # TODO: form or email
+email: hello@aiwebdev.org # TODO: create the address (or alias it to louis@)
 # Code of conduct reports. Forward it to every organizer, so it doesn't depend on one person.
-conduct_email: conduct@aiwebdev.example.com # TODO: real domain + set up forwarding
+conduct_email: conduct@aiwebdev.org # TODO: create the address and forward it to every organizer
+
+# Who runs the group, shown on the home page. Add a person here once they've agreed
+# to be listed. Photos go in src/images/ as square images, metadata stripped.
+organizers:
+  - name: Louis Vela
+    role: Organizer
+    photo: /images/louis-vela.webp
+    bio: >-
+      Louis started AI Web Dev to keep the friendly spirit of SA Ruby Coders going
+      as AI changes how all of us build for the web.
+    email: louis@aiwebdev.org
+    linkedin: https://www.linkedin.com/in/louisvela/
 
 former_name: "SA Ruby Coders"

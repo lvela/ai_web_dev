@@ -9,8 +9,9 @@
 # rebuilds every night and meetups move to "Past" on their own.
 class Meetup
   Talk = Data.define(:speaker, :title, :link)
+  AgendaItem = Data.define(:time, :item)
 
-  attr_reader :title, :date, :time, :venue, :address, :description, :rsvp_url, :recap_url, :talks
+  attr_reader :title, :date, :time, :venue, :address, :description, :rsvp_url, :recap_url, :talks, :agenda, :directions, :parking, :parking_url
 
   def self.all
     Array(Bridgetown::Current.site.data.meetups).map { new(it) }.sort_by(&:date)
@@ -29,12 +30,19 @@ class Meetup
     defaults     = Bridgetown::Current.site.metadata
     @venue       = presence(attrs["venue"]) || defaults.venue
     @address     = presence(attrs["address"]) || (attrs["venue"] ? nil : defaults.venue_address)
+    @directions  = presence(attrs["directions"]) || (attrs["venue"] ? nil : presence(defaults.venue_directions))
+    @parking     = presence(attrs["parking"]) || (attrs["venue"] ? nil : presence(defaults.venue_parking))
+    @parking_url = presence(attrs["parking_url"]) || (attrs["venue"] ? nil : presence(defaults.venue_parking_url))
     @description = attrs["description"]
     @rsvp_url    = presence(attrs["rsvp_url"])
     @recap_url   = presence(attrs["recap_url"])
     @talks       = Array(attrs["talks"]).map do |t|
       t = t.to_h.transform_keys(&:to_s)
       Talk.new(speaker: t["speaker"], title: t["title"], link: presence(t["link"]))
+    end
+    @agenda      = Array(attrs["agenda"]).map do |a|
+      a = a.to_h.transform_keys(&:to_s)
+      AgendaItem.new(time: a["time"].to_s, item: a["item"].to_s)
     end
   end
 

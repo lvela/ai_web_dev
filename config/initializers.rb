@@ -16,8 +16,7 @@
 
 Bridgetown.configure do |config|
   # The base hostname & protocol for your site, e.g. https://example.com
-  # TODO: set this to your real domain once you have one (used for social share images)
-  url "https://aiwebdev.example.com"
+  url "https://aiwebdev.org"
 
   # Available options are `erb` (default), `serbea`, or `liquid`
   template_engine "erb"

@@ -3,8 +3,6 @@ layout: page
 title: Code of Conduct
 ---
 
-**Short version:** Matz is nice, so we are nice. <img class="inline-icon" src="<%= relative_url '/images/ruby.svg' %>" alt="" width="20" height="20" />
-
 AI Web Dev follows the
 [DEVSA Code of Conduct](https://www.devsa.community/code-of-conduct). It applies at our
 meetups and in our online spaces. Everyone should feel welcome and safe from harassment,

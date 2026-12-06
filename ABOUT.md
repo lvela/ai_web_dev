@@ -33,39 +33,35 @@ pointed them at the most interesting question in software right now:
 We don't think anyone has the answer yet. That's the point. Every person in the room
 has learned something the rest of us haven't, so we meet to share it.
 
+Our values grew out of the Ruby world, especially [MINASWAN](https://en.wiktionary.org/wiki/MINASWAN)
+("Matz is nice, so we are nice") and [The Rails Doctrine](https://rubyonrails.org/doctrine).
+You don't need to have written a line of Ruby to share them.
+
 ---
 
 ## What we value
 
-These come from the Ruby community, mostly from [MINASWAN](https://en.wiktionary.org/wiki/MINASWAN)
-and [The Rails Doctrine](https://rubyonrails.org/doctrine), adapted for building with AI.
+Culture matters as much as code. Here's what you can count on when you walk in.
 
-### 1. Be nice (MINASWAN)
-*"Matz is nice, so we are nice."*
+### 1. Be nice
 No question is too basic, and nobody gets mocked for a prompt, a bug, or how they use AI.
-Skeptics and enthusiasts are both welcome here. We're kind to newcomers, to speakers,
-to people we disagree with, and (why not) to the robots too.
+Enthusiasts, skeptics, and the quietly worried all have a seat. Disagreement is welcome;
+disrespect isn't.
 
-### 2. Optimize for developer happiness
-Ruby was designed to make programmers happy. AI should make building *more* fun.
-We share what makes the work joyful, not only what makes it faster, and we're honest
-when a workflow makes it worse.
+### 2. Everyone has something to teach
+AI tools change every few months, so nobody here is the expert, us included. The person
+who started last week may have found something the 20-year veteran hasn't. Bring what
+you've learned, however small.
 
-### 3. Convention over configuration
-Rails showed that shared conventions free you to focus on what matters. AI works the
-same way: it does its best work on clear, predictable patterns. We collect and swap
-those patterns, such as project structures, `AGENTS.md`/`CLAUDE.md` files, prompts,
-review habits, and workflows. The goal is for each of us to stop reinventing them alone.
+### 3. Share what works
+AI does its best work on clear, predictable patterns. We swap them: project structures,
+context files (`AGENTS.md`/`CLAUDE.md`), prompts, review habits. We share what didn't
+work too, because that's often where the best lessons are.
 
-### 4. Exalt beautiful code
-AI can write a lot of code quickly. That makes taste matter *more*. We still care
-whether code is readable, well named, and a pleasure to change. We talk about how
-to get AI to write code we're proud of, and how to tell when it hasn't.
-
-### 5. Push up a big tent
-Any language, any framework, any tool, any level. Rubyists, JavaScript folks,
-Pythonistas, PHP devs, designers, PMs, students, career changers, and grizzled
-veterans all have something to teach. Disagreement is welcome. Disrespect isn't.
+### 4. Care about the craft
+AI can write a lot of code fast, so taste matters *more* now. And if AI wrote it, you
+still own it: whether it's secure, accessible, and works for the people using it. We
+talk about getting code we're proud of, and how to tell when we're not.
 
 ---
 
@@ -76,7 +72,7 @@ veterans all have something to teach. Disagreement is welcome. Disrespect isn't.
 | **Show & Tell** | 5-10 minute demos: "Here's what I built and how AI helped (or didn't)." Live code beats slides. |
 | **Pattern Swap** | Bring one convention, prompt, file, or workflow that works for you. Steal liberally. |
 | **The Messy Parts** | Honest stories about what broke, what got hallucinated, and what you'd do differently. Failures teach the most. |
-| **Hang out** | Snacks, conversation, and helping each other get unstuck. |
+| **Mingle & share** | Snacks, conversation, and connecting with others. |
 
 **Want to give a talk?** If you learned something, you have a talk. First-time speakers
 are especially welcome. Five minutes is plenty.
@@ -86,7 +82,6 @@ are especially welcome. Five minutes is plenty.
 - Web developers in any stack who are curious about AI, or already deep in it
 - People early in their career, or still learning to code with AI as a co-pilot
 - Experienced engineers working out where AI fits into their craft
-- Designers, PMs, and founders who build things
 - Healthy skeptics. We need you to keep us honest.
 
 ## Ground rules (short version)
@@ -102,10 +97,10 @@ are especially welcome. Five minutes is plenty.
 ## Copy for social media
 
 **Bio (under 160 characters):**
-> Friendly San Antonio meetup for building web apps with AI. Share what you've learned, swap patterns, be nice. Ruby roots, big tent. 🤖❤️
+> Friendly San Antonio meetup for building web apps with AI. Share what you've learned, swap patterns, be nice. Every stack welcome. 🤖❤️
 
 **Meetup.com / LinkedIn group description:**
-> We're all still working out how to build with AI, so let's compare notes. AI Web Dev is a welcoming monthly meetup at Geekdom in downtown San Antonio for developers of every stack and level. Expect short demos, a swap of the conventions and prompts that work, honest stories about what broke, and good people. Born from a Ruby meetup, we carry forward its values: be nice (MINASWAN), optimize for developer happiness, convention over configuration, exalt beautiful code, and push up a big tent. Newcomers and first-time speakers are especially welcome.
+> We're all still working out how to build with AI, so let's compare notes. AI Web Dev is a welcoming monthly meetup at Geekdom in downtown San Antonio for developers of every stack and level. Expect short demos, a swap of the conventions and prompts that work, honest stories about what broke, and good people. What we value: be nice, everyone has something to teach, share what works, and care about the craft. Newcomers and first-time speakers are especially welcome.
 
 **Launch announcement post:**
 > 🎉 Our Ruby meetup is growing up. Meet **AI Web Dev**.
@@ -119,5 +114,4 @@ are especially welcome. Five minutes is plenty.
 **Taglines to rotate:**
 - *Nobody has it all figured out. Let's figure it out together.*
 - *Build with AI. Learn out loud. Be nice.*
-- *Ruby roots. Big tent. Happy developers.*
 - *Bring what you learned. Leave with what we learned.*
