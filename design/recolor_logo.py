@@ -4,7 +4,7 @@
 
 Input:  design/logo-original.png  (pink #FC026D / black / white)
 Output: src/images/logo.png       full logo with "AI Web Dev" text, transparent background
-        src/images/logo-mark.png  robot and window only (no text), for the homepage hero
+        src/images/logo-mark.webp robot and window only (no text), for the homepage hero
         (the favicon and nav icons come from design/make_icons.py)
 
 Each pixel is treated as a blend of the three source colors (white, black, pink)
@@ -177,8 +177,9 @@ def main():
     mark = full_rgba.crop((0, 0, full_rgba.width, gap))
     mark = mark.crop(mark.getbbox())
     mark.thumbnail((800, 800), Image.LANCZOS)
-    mark.save(OUT / "logo-mark.png", optimize=True)
-    print(f"wrote logo-mark.png {mark.size}")
+    # WebP at q90 looks the same as PNG for this flat art at about a sixth of the size.
+    mark.save(OUT / "logo-mark.webp", "WEBP", quality=90, alpha_quality=100, method=6)
+    print(f"wrote logo-mark.webp {mark.size}")
 
 
 if __name__ == "__main__":

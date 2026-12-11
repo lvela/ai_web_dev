@@ -45,6 +45,7 @@ page_class: home
                 <% if next_meetup.parking %><span><% if next_meetup.directions %>·&nbsp;<% end %>🅿️&nbsp;<% if next_meetup.parking_url %><a href="<%= next_meetup.parking_url %>"><%= next_meetup.parking %></a><% else %><%= next_meetup.parking %><% end %></span><% end %>
               </p>
             <% end %>
+            <% if next_meetup.time %><p class="next-up-cal"><a class="text-link" href="<%= relative_url next_meetup.ics_path %>" download>📅 Add to calendar</a></p><% end %>
           </div>
           <% if next_meetup.rsvp_url %><a class="btn btn-primary btn-large next-up-rsvp" href="<%= next_meetup.rsvp_url %>">RSVP</a><% end %>
         </div>
@@ -55,14 +56,14 @@ page_class: home
           </div>
         <% end %>
         <p class="hero-note">
-          📍 <a href="<%= m.venue_map_url %>"><%= m.venue %></a>, <%= m.venue_address %>
+          📍 <a href="<%= Meetup.map_url_for(m.venue, m.venue_address) %>"><%= m.venue %></a>, <%= m.venue_address %>
         </p>
       <% end %>
       <p class="hero-talk"><a class="text-link hero-talk-link" href="#speak">Got something to share? Give a 5-minute talk →</a></p>
     </div>
 
     <div class="hero-art">
-      <img class="hero-logo" src="<%= relative_url '/images/logo-mark.png' %>" alt="AI Web Dev mascot: a friendly robot flashing a peace sign over a browser window" width="697" height="800" />
+      <img class="hero-logo" src="<%= relative_url '/images/logo-mark.webp' %>" alt="AI Web Dev mascot: a friendly robot flashing a peace sign over a browser window" width="697" height="800" fetchpriority="high" />
       <span class="sticker sticker-1" aria-hidden="true">Free 🍕</span>
       <span class="sticker sticker-2" aria-hidden="true">Any stack</span>
       <span class="sticker sticker-3" aria-hidden="true">Beginners welcome 👋</span>

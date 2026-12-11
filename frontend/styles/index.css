@@ -3,6 +3,32 @@
    Ruby red heritage + sunny accents + chunky "sticker" cards.
    ───────────────────────────────────────────────────────── */
 
+/* Fonts are self-hosted (Latin subset, only the weights in use) so nothing
+   blocks rendering on a trip to Google. Display: 700-800, body: 400-700, mono: 600. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque-latin-700-800.woff2") format("woff2");
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-400-700.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --cream: #fff7ee;
   --cream-deep: #fbead8;
@@ -87,8 +113,9 @@ a {
   text-decoration-thickness: 2px;
 }
 
+/* Inline code is body weight, which JetBrains Mono isn't shipped in, so it uses the system mono. */
 code {
-  font-family: var(--font-mono);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.88em;
   background: var(--cream-deep);
   padding: 0.1em 0.35em;
@@ -381,6 +408,11 @@ code {
   font-size: 0.9rem;
   color: var(--muted);
   margin: 0.2rem 0 0;
+}
+
+.next-up-cal {
+  font-size: 0.9rem;
+  margin: 0.5rem 0 0;
 }
 
 @media (max-width: 560px) {

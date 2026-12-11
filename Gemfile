@@ -30,9 +30,7 @@ gem "bridgetown", "~> 2.2.2"
 # Uncomment to add file-based dynamic routing to your project:
 # gem "bridgetown-routes", "~> 2.2.2"
 
-# The Rack-compliant web server
-# (you can optionally limit this to the "development" group)
-
+# Rack server for `bin/bridgetown start` (the dev server). The live site is static files on GitHub Pages.
 gem "falcon"
 
 

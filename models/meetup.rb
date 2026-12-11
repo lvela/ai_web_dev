@@ -46,11 +46,17 @@ class Meetup
     end
   end
 
-  def map_url
-    return unless address
+  # Google Maps search link for a place. Also used for the default venue when no meetup is scheduled.
+  def self.map_url_for(venue, address)
+    return if address.to_s.strip.empty?
 
     "https://www.google.com/maps/search/?api=1&query=#{URI.encode_www_form_component([venue, address].compact.join(", "))}"
   end
+
+  def map_url = self.class.map_url_for(venue, address)
+
+  # Calendar file for this meetup, written by plugins/builders/meetup_calendars.rb.
+  def ics_path = "/calendar/#{date.iso8601}.ics"
 
   def upcoming? = date >= Date.today
   def past? = !upcoming?

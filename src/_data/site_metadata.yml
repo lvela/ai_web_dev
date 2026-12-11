@@ -14,7 +14,6 @@ cadence: Monthly
 venue: Geekdom
 venue_area: downtown San Antonio
 venue_address: "110 E Houston St, 3rd Floor, San Antonio, TX 78205"
-venue_map_url: "https://www.google.com/maps/search/?api=1&query=Geekdom%2C+110+E+Houston+St%2C+San+Antonio%2C+TX+78205"
 # How to find the room. Shown in the hero under the address.
 venue_directions: "Enter on Houston St, elevator to the 3rd floor"
 # Parking note, linked to the garage's map. Free on Thursdays after 5 PM (Downtown Thursday).
