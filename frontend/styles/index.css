@@ -23,7 +23,6 @@
   --radius: 18px;
   --border: 2px solid var(--ink);
   --shadow: 5px 5px 0 var(--ink);
-  --shadow-hover: 8px 8px 0 var(--ink);
   --max: 1160px;
 }
 
@@ -109,6 +108,7 @@ code {
   font-size: 1.2rem;
   color: var(--muted);
   max-width: 60ch;
+  text-wrap: pretty;
 }
 
 .eyebrow {
@@ -252,13 +252,30 @@ code {
   text-decoration-color: var(--ruby);
 }
 
+/* Phones: the links move to a second row under the logo instead of vanishing. */
 @media (max-width: 760px) {
-  .nav-links {
-    display: none;
+  html {
+    scroll-padding-top: 7rem;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+    padding-block: 0.6rem;
   }
 
   .nav .btn {
     margin-left: auto;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    gap: 1.25rem;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    white-space: nowrap;
   }
 }
 
@@ -369,6 +386,15 @@ code {
 @media (max-width: 560px) {
   .next-up {
     grid-template-columns: auto 1fr;
+    align-items: start;
+  }
+
+  .next-up-place {
+    display: block;
+  }
+
+  .next-up-place .sep {
+    display: none;
   }
 
   .next-up-rsvp {
@@ -443,7 +469,48 @@ code {
   }
 
   .hero-art {
-    max-width: 480px;
+    width: min(100%, 360px);
+    margin-inline: auto;
+  }
+
+  /* One column now, so size the headline to the width: each sentence fills one line
+     (the longest is about 13.5em). */
+  .hero h1 {
+    font-size: min(calc((100vw - 2.5rem) / 14), 3.5rem);
+  }
+}
+
+@media (max-width: 560px) {
+  /* Too narrow for a sentence per line. Balancing each one split it into two
+     half-width lines, so the dark sentences run on together and fill the width. */
+  .hero h1 {
+    font-size: clamp(2rem, 9.5vw, 2.6rem);
+    text-wrap: pretty;
+  }
+
+  .hero-line {
+    display: inline;
+  }
+
+  .hero-line + .hero-line {
+    margin-top: 0;
+  }
+
+  .hero h1 .highlight {
+    margin-top: 0.15em;
+  }
+
+  .hero-art {
+    width: min(100%, 280px);
+    padding-block: 1rem 0.5rem;
+  }
+
+  .sticker {
+    font-size: 0.85rem;
+  }
+
+  .sticker-2 {
+    left: -0.75rem;
   }
 }
 
@@ -455,6 +522,10 @@ code {
 
 .hero + .section {
   padding-top: 1rem;
+}
+
+.section:not(.section-tinted) + .section:not(.section-tinted) {
+  padding-top: 0;
 }
 
 .section-tinted {
@@ -472,19 +543,25 @@ code {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 1.6rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* Four across, two by two, or one: never three plus an orphan. */
 .format-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
 }
 
-.format:hover,
-.value:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: var(--shadow-hover);
+@media (max-width: 1000px) {
+  .format-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .format-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .format .icon {
@@ -555,21 +632,8 @@ code {
 }
 
 .value {
-  display: flex;
-  gap: 1.1rem;
-}
-
-.value-num {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  border: var(--border);
-  border-radius: 50%;
-  background: var(--accent);
+  padding-top: 2.1rem;
+  box-shadow: inset 0 0.65rem 0 var(--accent), var(--shadow);
 }
 
 .value-ruby { --accent: #ffb3ad; }
@@ -584,11 +648,6 @@ code {
 @media (max-width: 640px) {
   .values {
     grid-template-columns: 1fr;
-  }
-
-  .value {
-    flex-direction: column;
-    gap: 0.75rem;
   }
 }
 
@@ -736,7 +795,12 @@ code {
 }
 
 .speak .eyebrow {
-  color: var(--sun);
+  display: inline-block;
+  color: var(--ink);
+  background: var(--sun);
+  border: var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
 }
 
 .speak p {

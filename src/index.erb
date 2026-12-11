@@ -34,14 +34,15 @@ page_class: home
             <p class="eyebrow">Next meetup</p>
             <p class="next-up-title"><%= next_meetup.title %></p>
             <p class="next-up-meta">
-              <time datetime="<%= next_meetup.date.iso8601 %>"><%= next_meetup.date.strftime("%a, %b %-d") %></time><% if next_meetup.time %> · <%= next_meetup.time %><% end %>
-              · <span class="nowrap">📍 <% if next_meetup.map_url %><a href="<%= next_meetup.map_url %>"><%= next_meetup.venue %></a><% else %><%= next_meetup.venue %><% end %></span>
+              <%# Each "·" sits inside the nowrap span after it, so a wrap never leaves a dot hanging at a line end. On phones the venue gets its own line. %>
+              <time class="nowrap" datetime="<%= next_meetup.date.iso8601 %>"><%= next_meetup.date.strftime("%a, %b %-d") %></time><% if next_meetup.time %> <span class="nowrap">· <%= next_meetup.time %></span><% end %>
+              <span class="nowrap next-up-place"><span class="sep">· </span>📍 <% if next_meetup.map_url %><a href="<%= next_meetup.map_url %>"><%= next_meetup.venue %></a><% else %><%= next_meetup.venue %><% end %></span>
             </p>
             <% if next_meetup.address %><p class="next-up-venue"><%= next_meetup.address %></p><% end %>
             <% if next_meetup.directions || next_meetup.parking %>
               <p class="next-up-venue">
-                <%= next_meetup.directions %><% if next_meetup.directions && next_meetup.parking %> · <% end %>
-                <% if next_meetup.parking %><span>🅿️ <% if next_meetup.parking_url %><a href="<%= next_meetup.parking_url %>"><%= next_meetup.parking %></a><% else %><%= next_meetup.parking %><% end %></span><% end %>
+                <%= next_meetup.directions %>
+                <% if next_meetup.parking %><span><% if next_meetup.directions %>·&nbsp;<% end %>🅿️&nbsp;<% if next_meetup.parking_url %><a href="<%= next_meetup.parking_url %>"><%= next_meetup.parking %></a><% else %><%= next_meetup.parking %><% end %></span><% end %>
               </p>
             <% end %>
           </div>
@@ -73,7 +74,7 @@ page_class: home
 <section id="about" class="section">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow">What is this?</p>
+      <p class="eyebrow">About the meetup</p>
       <h2>Show &amp; tell for the AI era</h2>
       <p class="lede">
         AI is changing how we build for the web, and everyone in the room has learned
@@ -129,36 +130,24 @@ page_class: home
       </p>
     </div>
 
-    <ol class="values">
+    <ul class="values">
       <li class="card value value-ruby">
-        <span class="value-num">01</span>
-        <div>
-          <h3>Be nice</h3>
-          <p>No question is too basic, and nobody gets mocked for a prompt, a bug, or how they use AI. Enthusiasts, skeptics, and the quietly worried all have a seat. Disagreement is welcome; disrespect isn't.</p>
-        </div>
+        <h3>Be nice</h3>
+        <p>No question is too basic, and nobody gets mocked for a prompt, a bug, or how they use AI. Enthusiasts, skeptics, and the quietly worried all have a seat. Disagreement is welcome; disrespect isn't.</p>
       </li>
       <li class="card value value-sun">
-        <span class="value-num">02</span>
-        <div>
-          <h3>Everyone has something to teach</h3>
-          <p>AI tools change every few months, so nobody here is the expert, us included. The person who started last week may have found something the 20-year veteran hasn't. Bring what you've learned, however small.</p>
-        </div>
+        <h3>Everyone has something to teach</h3>
+        <p>AI tools change every few months, so nobody here is the expert, us included. The person who started last week may have found something the 20-year veteran hasn't. Bring what you've learned, however small.</p>
       </li>
       <li class="card value value-mint">
-        <span class="value-num">03</span>
-        <div>
-          <h3>Share what works</h3>
-          <p>AI does its best work on clear, predictable patterns. We swap them: project structures, context files, prompts, review habits. We share what didn't work too, because that's often where the best lessons are.</p>
-        </div>
+        <h3>Share what works</h3>
+        <p>AI does its best work on clear, predictable patterns. We swap them: project structures, context files, prompts, review habits. We share what didn't work too, because that's often where the best lessons are.</p>
       </li>
       <li class="card value value-lilac">
-        <span class="value-num">04</span>
-        <div>
-          <h3>Care about the craft</h3>
-          <p>AI can write a lot of code fast, so taste matters <em>more</em> now. And if AI wrote it, you still own it: whether it's secure, accessible, and works for the people using it. We talk about getting code we're proud of, and how to tell when we're not.</p>
-        </div>
+        <h3>Care about the craft</h3>
+        <p>AI can write a lot of code fast, so taste matters <em>more</em> now. And if AI wrote it, you still own it: whether it's secure, accessible, and works for the people using it. We talk about getting code we're proud of, and how to tell when we're not.</p>
       </li>
-    </ol>
+    </ul>
   </div>
 </section>
 
