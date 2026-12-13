@@ -625,7 +625,7 @@ code {
   padding-block: clamp(3.5rem, 8vw, 6rem);
 }
 
-.hero + .section {
+.hero + .section:not(.section-tinted) {
   padding-top: 1rem;
 }
 
@@ -675,23 +675,13 @@ code {
 }
 
 .agenda {
-  margin-top: 2.5rem;
   max-width: 560px;
-}
-
-.agenda h3 {
-  margin: 0;
-}
-
-.agenda-date {
-  color: var(--muted);
-  margin: 0.25rem 0 1rem;
 }
 
 .agenda-list {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding-block: 1rem;
 }
 
 .agenda-list li {
@@ -711,6 +701,32 @@ code {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--ruby);
+}
+
+/* Decorative, so it only shows where there's empty space beside the agenda. */
+.agenda-art {
+  display: none;
+}
+
+@media (min-width: 1001px) {
+  .agenda-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .agenda {
+    max-width: none;
+  }
+
+  .agenda-art {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    justify-self: center;
+  }
 }
 
 /* ── Values ────────────────────────────────────────────── */
@@ -939,6 +955,35 @@ code {
 @media (max-width: 560px) {
   .organizer {
     flex-direction: column;
+  }
+}
+
+/* One organizer: heading and DEVSA note on the left, the card on the right. */
+@media (min-width: 901px) {
+  .organizers-solo {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "head cards"
+      "note cards";
+    column-gap: 3rem;
+  }
+
+  .organizers-solo .section-head {
+    grid-area: head;
+    margin-bottom: 0;
+  }
+
+  .organizers-solo .organizers {
+    grid-area: cards;
+    grid-template-columns: 1fr;
+    align-self: center;
+  }
+
+  .organizers-solo .organizers-note {
+    grid-area: note;
+    margin-top: 1rem;
   }
 }
 

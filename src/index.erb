@@ -87,6 +87,27 @@ page_class: home
   </div>
 </section>
 
+<%# ── Agenda ──────────────────────────────────────────── %>
+<%# Its own section, right after the hero that announces the meetup. The art fills the empty half on wide screens only. %>
+<% if next_meetup&.agenda&.any? %>
+<section id="agenda" class="section section-tinted">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow"><%= next_meetup.title %> · <%= next_meetup.date.strftime("%A, %B %-d") %></p>
+      <h2>What the evening looks like</h2>
+    </div>
+    <div class="agenda-row">
+      <ol class="agenda agenda-list card">
+        <% next_meetup.agenda.each do |slot| %>
+          <li><span class="agenda-time"><%= slot.time %></span> <span><%= slot.item %></span></li>
+        <% end %>
+      </ol>
+      <img class="agenda-art" src="<%= relative_url '/images/evening.svg' %>" alt="" width="480" height="360" loading="lazy" />
+    </div>
+  </div>
+</section>
+<% end %>
+
 <%# ── About / formats ─────────────────────────────────── %>
 <section id="about" class="section">
   <div class="container">
@@ -95,7 +116,7 @@ page_class: home
       <h2>Show &amp; tell for the AI era</h2>
       <p class="lede">
         AI is changing how we build for the web. Once a month we get together to
-        compare notes. Here's what an evening looks like.
+        compare notes.
       </p>
     </div>
 
@@ -118,17 +139,6 @@ page_class: home
       </article>
     </div>
 
-    <% if next_meetup&.agenda&.any? %>
-      <div id="agenda" class="agenda card">
-        <h3>What the evening looks like</h3>
-        <p class="agenda-date"><%= next_meetup.date.strftime("%A, %B %-d") %></p>
-        <ol class="agenda-list">
-          <% next_meetup.agenda.each do |slot| %>
-            <li><span class="agenda-time"><%= slot.time %></span> <span><%= slot.item %></span></li>
-          <% end %>
-        </ol>
-      </div>
-    <% end %>
   </div>
 </section>
 
@@ -221,7 +231,8 @@ page_class: home
 <% organizers = Array(m.organizers) %>
 <% if organizers.any? %>
 <section id="organizers" class="section section-tinted">
-  <div class="container">
+  <%# With one organizer, the heading sits beside the card on wide screens so the card doesn't float at half width. %>
+  <div class="container<%= " organizers-solo" if organizers.one? %>">
     <div class="section-head">
       <p class="eyebrow">Who's running it</p>
       <h2><%= organizers.one? ? "Say hi to your organizer" : "Say hi to your organizers" %></h2>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <!-- The talk on screen: a browser window with a slide of code -->
+  <rect x="46" y="46" width="320" height="220" rx="18" fill="#1e1b26"/>
+  <rect x="40" y="40" width="320" height="220" rx="18" fill="#fff" stroke="#1e1b26" stroke-width="4"/>
+  <path d="M58 40 H342 a18 18 0 0 1 18 18 V84 H40 V58 a18 18 0 0 1 18 -18 Z" fill="#cc342d" stroke="#1e1b26" stroke-width="4"/>
+  <circle cx="66" cy="62" r="6" fill="#fff"/>
+  <circle cx="88" cy="62" r="6" fill="#fff"/>
+  <circle cx="110" cy="62" r="6" fill="#fff"/>
+  <rect x="72" y="106" width="150" height="14" rx="7" fill="#1e1b26"/>
+  <rect x="72" y="140" width="84" height="11" rx="5.5" fill="#c9b8ff"/>
+  <rect x="166" y="140" width="60" height="11" rx="5.5" fill="#d9d4e0"/>
+  <rect x="96" y="162" width="120" height="11" rx="5.5" fill="#7fd8be"/>
+  <rect x="96" y="184" width="70" height="11" rx="5.5" fill="#ffc542"/>
+  <rect x="176" y="184" width="44" height="11" rx="5.5" fill="#d9d4e0"/>
+  <rect x="236" y="140" width="34" height="11" rx="5.5" fill="#ffc542"/>
+
+  <!-- Speech bubble: the questions and chatter -->
+  <path d="M341 20 H439 a22 22 0 0 1 22 22 V64 a22 22 0 0 1 -22 22 H384 L364 104 L366 86 H341 a22 22 0 0 1 -22 -22 V42 a22 22 0 0 1 22 -22 Z" fill="#1e1b26" transform="translate(5 5)"/>
+  <path d="M341 20 H439 a22 22 0 0 1 22 22 V64 a22 22 0 0 1 -22 22 H384 L364 104 L366 86 H341 a22 22 0 0 1 -22 -22 V42 a22 22 0 0 1 22 -22 Z" fill="#c9b8ff" stroke="#1e1b26" stroke-width="4"/>
+  <circle cx="364" cy="53" r="6" fill="#1e1b26"/>
+  <circle cx="390" cy="53" r="6" fill="#1e1b26"/>
+  <circle cx="416" cy="53" r="6" fill="#1e1b26"/>
+
+  <!-- Pizza slice -->
+  <g transform="translate(5 5)" fill="#1e1b26">
+    <path d="M32 244 Q80 226 128 250 L88 338 Z"/>
+    <path d="M24 236 Q80 212 136 242 L130 258 Q80 232 30 252 Z"/>
+  </g>
+  <path d="M32 244 Q80 226 128 250 L88 338 Z" fill="#ffc542" stroke="#1e1b26" stroke-width="4"/>
+  <path d="M24 236 Q80 212 136 242 L130 258 Q80 232 30 252 Z" fill="#e8963a" stroke="#1e1b26" stroke-width="4"/>
+  <circle cx="66" cy="266" r="9" fill="#cc342d" stroke="#1e1b26" stroke-width="3"/>
+  <circle cx="102" cy="274" r="8" fill="#cc342d" stroke="#1e1b26" stroke-width="3"/>
+  <circle cx="86" cy="306" r="7" fill="#cc342d" stroke="#1e1b26" stroke-width="3"/>
+
+  <!-- A robot in the audience (same head as the logo) -->
+  <g transform="translate(322 214) scale(1.95)">
+    <line x1="32" y1="18" x2="32" y2="9" stroke="#1e1b26" stroke-width="4"/>
+    <circle cx="32" cy="7" r="5" fill="#cc342d" stroke="#1e1b26" stroke-width="2.5"/>
+    <rect x="4" y="30" width="8" height="14" rx="4" fill="#1e1b26"/>
+    <rect x="52" y="30" width="8" height="14" rx="4" fill="#1e1b26"/>
+    <rect x="12.5" y="19.5" width="44" height="41" rx="15" fill="#1e1b26"/>
+    <rect x="10" y="17" width="44" height="41" rx="15" fill="#fff" stroke="#1e1b26" stroke-width="4"/>
+    <rect x="15" y="23" width="34" height="29" rx="11" fill="#1e1b26"/>
+    <path d="M21.5 40 v-2 a3.5 3.5 0 0 1 7 0 v2 M35.5 40 v-2 a3.5 3.5 0 0 1 7 0 v2" stroke="#fff" stroke-width="4"/>
+  </g>
+
+  <!-- Sparkles -->
+  <path d="M440 130 q3 -11 14 -14 q-11 -3 -14 -14 q-3 11 -14 14 q11 3 14 14 Z" fill="#7fd8be" stroke="#1e1b26" stroke-width="3"/>
+  <path d="M18 110 q2 -8 10 -10 q-8 -2 -10 -10 q-2 8 -10 10 q8 2 10 10 Z" fill="#ffc542" stroke="#1e1b26" stroke-width="3"/>
+  <path d="M206 318 q2 -8 10 -10 q-8 -2 -10 -10 q-2 8 -10 10 q8 2 10 10 Z" fill="#9fd3ff" stroke="#1e1b26" stroke-width="3"/>
+</svg>
