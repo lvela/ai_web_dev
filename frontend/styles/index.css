@@ -614,7 +614,7 @@ code {
 /* ── Sections & cards ──────────────────────────────────── */
 
 .section {
-  padding-block: clamp(3.5rem, 8vw, 6rem);
+  padding-block: clamp(3.5rem, 7vw, 5rem);
 }
 
 .hero + .section:not(.section-tinted) {
@@ -888,6 +888,13 @@ code {
 .speak p {
   max-width: 62ch;
   font-size: 1.1rem;
+}
+
+/* The card's padding is the bottom spacing, so the last paragraph doesn't add its own. */
+.speak p:last-child,
+.roots p:last-child,
+.footer-inner p:last-child {
+  margin-bottom: 0;
 }
 
 .speak .btn {
