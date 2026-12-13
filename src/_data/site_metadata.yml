@@ -14,10 +14,12 @@ cadence: Monthly
 venue: Geekdom
 venue_area: downtown San Antonio
 venue_address: "110 E Houston St, 3rd Floor, San Antonio, TX 78205"
-# How to find the room. Shown in the hero under the address.
-venue_directions: "Enter on Houston St, elevator to the 3rd floor"
-# Parking note, linked to the garage's map. Free on Thursdays after 5 PM (Downtown Thursday).
-venue_parking: "Free parking at City Tower Garage after 5 PM"
+# How to find the room. Shown right after the venue name in the hero ("Geekdom, 3rd floor"), so keep it short.
+venue_directions: "3rd floor"
+# Parking note. The garage name inside it links to the garage's map.
+# Free only on Thursdays after 5 PM (Downtown Thursday), so the note says so.
+venue_parking: "Free parking Thursdays after 5 PM at City Tower Garage"
+venue_parking_garage: "City Tower Garage"
 venue_parking_url: "https://maps.google.com/?cid=914275600471472804" # City Tower Parking Garage
 
 # DEVSA, the San Antonio tech nonprofit we're part of. Linked from the footer and the organizers section.
@@ -30,7 +32,7 @@ show_meetups: false
 # Links. Leave one blank ("") to hide its button.
 join_url: "" # Hidden until "join" means something. Likely a Luma calendar.
 chat_url: "" # TODO: Discord / Slack invite
-speak_url: "mailto:hello@aiwebdev.org?subject=I%27d%20like%20to%20give%20a%20talk"
+speak_url: "mailto:hello@aiwebdev.org?subject=I%27d%20like%20to%20give%20a%20talk&body=What%27s%20it%20about%2C%20and%20roughly%20how%20long%3F%0A%0A"
 email: hello@aiwebdev.org
 # Code of conduct reports. Forward it to every organizer, so it doesn't depend on one person.
 conduct_email: conduct@aiwebdev.org

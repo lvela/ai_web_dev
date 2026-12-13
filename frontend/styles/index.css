@@ -365,12 +365,13 @@ code {
   margin-top: 0.08em;
 }
 
-/* Next meetup ticket: the date, the details and the RSVP in one place. */
+/* Next meetup ticket: the date, the details and one action in one place.
+   The body comes first in the HTML (so "Next meetup" is read first); the grid puts the badge on the left. */
 .next-up {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 1.25rem;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 1rem 1.25rem;
   margin-top: 1.5rem;
   max-width: 600px;
   background: var(--paper);
@@ -380,12 +381,29 @@ code {
   padding: 1.1rem 1.25rem;
 }
 
+.next-up .date-badge {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.next-up-body {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* The one button sits under the details, so they keep the card's full width. */
+.next-up-action {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  white-space: nowrap;
+}
+
 .next-up .eyebrow {
   margin-bottom: 0.2rem;
 }
 
 .next-up-title {
-  font-family: var(--font-display);
   font-weight: 800;
   font-size: 1.25rem;
   line-height: 1.2;
@@ -393,45 +411,100 @@ code {
   margin-bottom: 0.35rem;
 }
 
-.nowrap {
-  white-space: nowrap;
+.next-up-desc {
+  font-size: 0.95rem;
+  margin: 0 0 0.5rem;
 }
 
-.next-up-meta {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--muted);
+/* Read by screen readers, not shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The "when": the line people look for, so it's in ink and a step bigger than the details. */
+.next-up-when {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
   margin: 0;
 }
 
 .next-up-venue {
   font-size: 0.9rem;
   color: var(--muted);
-  margin: 0.2rem 0 0;
+  margin: 0.3rem 0 0;
 }
 
-.next-up-cal {
+.next-up-parking {
+  display: block;
+}
+
+/* Logistics links stay quiet: same colour as the text around them, thin underline. */
+.next-up-venue a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+}
+
+.next-up-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
   font-size: 0.9rem;
   margin: 0.5rem 0 0;
 }
 
+.next-up-links a {
+  text-decoration-thickness: 1px;
+}
+
+/* Phones: the badge sits beside the label, title and time only; the "where" lines and
+   the button get the card's full width, so a short line doesn't wrap beside the badge. */
 @media (max-width: 560px) {
   .next-up {
-    grid-template-columns: auto 1fr;
-    align-items: start;
+    row-gap: 0;
   }
 
-  .next-up-place {
-    display: block;
+  .next-up-body {
+    display: contents;
   }
 
-  .next-up-place .sep {
-    display: none;
+  .next-up-body > * {
+    grid-column: 2;
   }
 
-  .next-up-rsvp {
+  .next-up .date-badge {
+    grid-row: 1 / span 3;
+  }
+
+  .next-up .eyebrow { grid-row: 1; }
+  .next-up-title { grid-row: 2; }
+  .next-up-when { grid-row: 3; }
+
+  .next-up-desc,
+  .next-up-venue,
+  .next-up-links {
     grid-column: 1 / -1;
+  }
+
+  .next-up-desc,
+  .next-up-venue {
+    margin-top: 0.75rem;
+  }
+
+  .next-up-action {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-self: stretch;
     justify-content: center;
+    margin-top: 1rem;
   }
 }
 
@@ -683,38 +756,6 @@ code {
   }
 }
 
-/* ── Big tent ──────────────────────────────────────────── */
-
-.tent {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.tent li {
-  font-weight: 600;
-  background: var(--paper);
-  border: var(--border);
-  border-radius: 999px;
-  padding: 0.5rem 1.1rem;
-  box-shadow: 3px 3px 0 var(--ink);
-}
-
-.tent li:nth-child(4n + 1) { transform: rotate(-1.5deg); }
-.tent li:nth-child(4n + 2) { transform: rotate(1deg); }
-.tent li:nth-child(4n + 3) { transform: rotate(-0.5deg); }
-
-/* Small image icons that sit in a line of text like an emoji would. */
-.inline-icon {
-  display: inline-block;
-  width: 1.25em;
-  height: 1.25em;
-  vertical-align: -0.25em;
-}
-
 /* ── Meetups ───────────────────────────────────────────── */
 
 .meetup-list {
@@ -770,6 +811,7 @@ code {
   font-size: 2rem;
   padding: 0.2rem 0 0.35rem;
 }
+
 
 .meetup-body > :last-child {
   margin-bottom: 0;
@@ -1021,6 +1063,7 @@ code {
   padding: 0;
   margin: 0;
   display: grid;
+  align-content: start; /* don't spread the links over the brand column's height */
   gap: 0.4rem;
 }
 

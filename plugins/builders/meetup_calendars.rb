@@ -6,7 +6,7 @@ class Builders::MeetupCalendars < SiteBuilder
 
   def build
     hook :site, :post_write do |site|
-      Meetup.upcoming.select(&:time).each do |meetup|
+      Meetup.upcoming.select(&:starts_at).each do |meetup|
         path = site.in_dest_dir(meetup.ics_path)
         FileUtils.mkdir_p(File.dirname(path))
         File.write(path, ics(meetup, site))
@@ -17,8 +17,7 @@ class Builders::MeetupCalendars < SiteBuilder
   private
 
   def ics(meetup, site)
-    # Times in meetups.yml are San Antonio time; the site's timezone setting makes Time.parse read them that way.
-    starts = Time.parse("#{meetup.date.iso8601} #{meetup.time}").utc
+    starts = meetup.starts_at.utc
     ends = starts + DURATION
     location = [meetup.venue, meetup.address].compact.join(", ")
     notes = [meetup.description, meetup.directions, meetup.parking, site.config.url].compact.join("\n\n")
@@ -47,7 +46,7 @@ class Builders::MeetupCalendars < SiteBuilder
   def stamp(time) = time.strftime("%Y%m%dT%H%M%SZ")
 
   # RFC 5545 text escaping.
-  def escape(text) = text.to_s.gsub("\\", "\\\\\\\\").gsub(";", "\;").gsub(",", "\\,").gsub(/\r?\n/, "\\n")
+  def escape(text) = text.to_s.gsub("\\", "\\\\\\\\").gsub(";", "\\;").gsub(",", "\\,").gsub(/\r?\n/, "\\n")
 
   # RFC 5545 wants lines of at most 75 bytes; continuation lines start with a space.
   def fold(line)

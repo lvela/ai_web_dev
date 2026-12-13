@@ -15,7 +15,7 @@ event descriptions all come from here. Change it here first.
 
 Everyone is still working out how to build with AI. Nobody has it all figured out,
 so we compare notes. AI Web Dev is a monthly meetup in downtown San Antonio where developers of every stack
-and experience level demo what they built, share the patterns that worked, own up to
+demo what they built, share the patterns that worked, own up to
 the ones that didn't, and get a little better together.
 
 ## The longer story
@@ -69,28 +69,19 @@ talk about getting code we're proud of, and how to tell when we're not.
 
 | Segment | What it is |
 |---|---|
-| **Show & Tell** | 5-10 minute demos: "Here's what I built and how AI helped (or didn't)." Live code beats slides. |
+| **Show & Tell** | Demos: "Here's what I built and how AI helped (or didn't)." Works in progress welcome. |
 | **Pattern Swap** | Bring one convention, prompt, file, or workflow that works for you. Steal liberally. |
 | **The Messy Parts** | Honest stories about what broke, what got hallucinated, and what you'd do differently. Failures teach the most. |
-| **Mingle & share** | Snacks, conversation, and connecting with others. |
+| **Connect & share** | Pizza, conversation, and connecting with others. |
 
 **Want to give a talk?** If you learned something, you have a talk. First-time speakers
-are especially welcome. Five minutes is plenty.
+are especially welcome. Five minutes is plenty, and longer is welcome too. Tell us
+roughly how long when you pitch, so we can plan the evening.
 
-## Who it's for
+## Code of conduct
 
-- Web developers in any stack who are curious about AI, or already deep in it
-- People early in their career, or still learning to code with AI as a co-pilot
-- Experienced engineers working out where AI fits into their craft
-- Healthy skeptics. We need you to keep us honest.
-
-## Ground rules (short version)
-
-1. Be nice. (See value #1.)
-2. Share generously and give credit.
-3. Critique ideas and code, never people.
-4. Make room for others to talk, especially people who haven't spoken yet.
-5. Anyone can ask the organizers for help, any time. We'll listen.
+We follow the [DEVSA Code of Conduct](https://www.devsa.community/code-of-conduct).
+No extra house rules on top. How to report a problem is on the site's `/conduct/` page.
 
 ---
 
@@ -100,12 +91,12 @@ are especially welcome. Five minutes is plenty.
 > Friendly San Antonio meetup for building web apps with AI. Share what you've learned, swap patterns, be nice. Every stack welcome. 🤖❤️
 
 **Group description (DEVSA, Luma, LinkedIn):**
-> We're all still working out how to build with AI, so let's compare notes. AI Web Dev is a welcoming monthly meetup at Geekdom in downtown San Antonio for developers of every stack and level. Expect short demos, a swap of the conventions and prompts that work, honest stories about what broke, and good people. What we value: be nice, everyone has something to teach, share what works, and care about the craft. Newcomers and first-time speakers are especially welcome.
+> We're all still working out how to build with AI, so let's compare notes. AI Web Dev is a welcoming monthly meetup at Geekdom in downtown San Antonio for developers of every stack. Expect short demos, a swap of the conventions and prompts that work, honest stories about what broke, and good people. What we value: be nice, everyone has something to teach, share what works, and care about the craft. Newcomers and first-time speakers are especially welcome.
 
 **Launch announcement post:**
 > 🎉 Our Ruby meetup is growing up. Meet **AI Web Dev**.
 >
-> Same friendly people, bigger tent. Whatever you build with (Rails, React, Laravel, Django, or something you vibe-coded last weekend), if you're building for the web with AI, come hang out.
+> Same friendly people, wider doors. Whatever stack you build with, if you're building for the web with AI, come hang out.
 >
 > We'll demo what we've built, swap the patterns that actually work, and be honest about what doesn't. Nobody has it all figured out, so let's figure it out together.
 >

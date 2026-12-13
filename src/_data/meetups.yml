@@ -5,27 +5,30 @@
 #  site puts it under "Upcoming" or "Past" for you. Order doesn't matter.
 #
 #  Fields (only title + date are required):
-#    title, date (YYYY-MM-DD), time, description,
+#    title, date (YYYY-MM-DD), time ("6:30 PM" or "6 PM" adds a calendar file), description,
 #    venue, address (default to Geekdom from site_metadata.yml; set both to override),
+#    directions, parking, parking_garage, parking_url (same defaults; parking_garage is
+#      the part of the parking note that links to parking_url),
 #    rsvp_url (no RSVP button until it's set), recap_url,
 #    talks: [{ speaker, title, link }],
 #    agenda: [{ time, item }] (shown on the homepage for the next meetup)
+#    The next meetup's description is shown in the homepage hero, so keep it short.
 # ─────────────────────────────────────────────────────────────
 
-- title: "Kickoff: What I learned building with AI"
+- title: "Kickoff"
   date: 2027-01-28
   time: "6:30 PM"
-  description: >-
-    Our first meetup as AI Web Dev! Lightning demos, a pattern swap, and a chance
-    to meet the folks working out the same things you are. Bring something you
-    learned, no matter how small.
+  # Hidden until the program is planned. Uncomment to show it in the hero.
+  # description: >-
+  #   Lightning demos, a pattern swap, and the folks working out the same things
+  #   you are. Bring something you learned, no matter how small.
   talks: []
   agenda:
     - { time: "6:15", item: "Doors open" }
     - { time: "6:30", item: "Welcome" }
     - { time: "6:40", item: "Talk 1 (TBD)" }
     - { time: "6:55", item: "Talk 2 (TBD)" }
-    - { time: "7:10", item: "Mingle and share" }
+    - { time: "7:10", item: "Hang out" }
     - { time: "7:30", item: "Wrap up" }
   # rsvp_url: TODO the DEVSA event page, or Luma (https://lu.ma/...)
 
