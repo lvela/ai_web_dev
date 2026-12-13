@@ -237,16 +237,17 @@ code {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--cream) 88%, transparent);
+  background: color-mix(in srgb, var(--cream) 94%, transparent);
   backdrop-filter: blur(10px);
-  border-bottom: 2px solid transparent;
+  /* A solid rule, like the section borders, so the header never blends into what scrolls under it. */
+  border-bottom: var(--border);
 }
 
 .nav {
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  padding-block: 0.9rem;
+  padding-block: 0.75rem;
 }
 
 .brand {
@@ -255,7 +256,7 @@ code {
   gap: 0.6rem;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   color: var(--ink);
   text-decoration: none;
 }
@@ -309,7 +310,7 @@ code {
 /* ── Hero ──────────────────────────────────────────────── */
 
 .hero {
-  padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3rem, 6vw, 4.5rem);
+  padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(3rem, 6vw, 4.5rem);
   overflow: hidden;
 }
 
@@ -1053,7 +1054,7 @@ code {
 .site-footer {
   background: var(--ink);
   color: var(--cream);
-  padding-block: 3rem 1.5rem;
+  padding-block: 3rem;
 }
 
 .site-footer a {
@@ -1101,13 +1102,6 @@ code {
   display: grid;
   align-content: start; /* don't spread the links over the brand column's height */
   gap: 0.4rem;
-}
-
-.footer-fine {
-  margin-top: 2.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid #3a3545;
-  font-size: 0.9rem;
 }
 
 /* ── Motion ────────────────────────────────────────────── */

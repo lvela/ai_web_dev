@@ -22,7 +22,7 @@ venue_parking: "Free parking Thursdays after 5 PM at City Tower Garage"
 venue_parking_garage: "City Tower Garage"
 venue_parking_url: "https://maps.google.com/?cid=914275600471472804" # City Tower Parking Garage
 
-# DEVSA, the San Antonio tech nonprofit we're part of. Linked from the footer and the organizers section.
+# DEVSA, the San Antonio tech nonprofit we're part of. Linked from the organizers section.
 devsa_url: https://www.devsa.community
 
 # Show the "Meetups" section on the home page and its nav link. Hidden until
