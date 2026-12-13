@@ -1,9 +1,9 @@
 class MeetupCard < Bridgetown::Component
-  def initialize(meetup:, join_url:, featured: false)
-    @meetup, @join_url, @featured = meetup, join_url, featured
+  def initialize(meetup:, featured: false)
+    @meetup, @featured = meetup, featured
   end
 
-  def rsvp_url = @meetup.rsvp_url || @join_url
+  def rsvp_url = @meetup.rsvp_url
 
   def month = @meetup.date.strftime("%b")
   def day = @meetup.date.day

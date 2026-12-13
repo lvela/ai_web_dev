@@ -1,7 +1,7 @@
 # AI Web Dev
 
-The website for **AI Web Dev**, a friendly meetup for people building web apps with AI.
-Ruby roots, big tent. Built with [Bridgetown](https://www.bridgetownrb.com), a Ruby
+The website for **AI Web Dev**, a friendly San Antonio meetup for developers building
+web apps with AI. It grew out of SA Ruby Coders. Built with [Bridgetown](https://www.bridgetownrb.com), a Ruby
 static site generator that feels a lot like Rails (ERB, layouts, partials, components).
 
 **What the group is about lives in [`ABOUT.md`](ABOUT.md).** It's the source of truth
@@ -23,7 +23,7 @@ bin/bridgetown start  # http://localhost:4000, with live reload
 | I want to… | Edit |
 |---|---|
 | **Add or update a meetup** | `src/_data/meetups.yml` |
-| Change links (Meetup page, Discord, email), city | `src/_data/site_metadata.yml` |
+| Change links (join, chat, email), venue, organizers | `src/_data/site_metadata.yml` |
 | Change landing page copy | `src/index.erb` |
 | Change the look | `frontend/styles/index.css` |
 | Change the code of conduct | `src/conduct.md` |
@@ -31,7 +31,9 @@ bin/bridgetown start  # http://localhost:4000, with live reload
 | Rebuild the logo from the original artwork | `python3 design/recolor_logo.py` |
 | Rebuild the favicons and nav icon | `python3 design/make_icons.py` (shapes in `design/icons/`) |
 
-Meetups need only a `title` and `date`. Order doesn't matter: the `Meetup` model
+Meetups need only a `title` and `date`. Give a `time` like `"6:30 PM"` or `"6 PM"` and
+the site also offers an "Add to calendar" file; anything else ("TBD", a range) just
+skips it. Order doesn't matter: the `Meetup` model
 (`models/meetup.rb`) sorts them and splits them into upcoming and past. The site
 puts them in the right section at build time.
 
@@ -54,8 +56,8 @@ happens, with no commit needed.
 
 1. Push this repo to GitHub.
 2. Settings → Pages → Source: **GitHub Actions**.
-3. Set your real domain as `url` in `config/initializers.rb`. Social previews need
-   it to find the share image.
+3. `url` in `config/initializers.rb` must be the live domain (`https://aiwebdev.org`).
+   Social previews and calendar files use it.
 
 Netlify, Render, or any static host also works: the build command is
 `bin/bridgetown deploy` and the output folder is `output/`.

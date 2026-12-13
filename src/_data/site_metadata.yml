@@ -2,24 +2,51 @@
 # The wording here comes from ABOUT.md, so keep the two in sync.
 
 title: AI Web Dev
-tagline: Nobody has this figured out yet. Let's figure it out together.
+tagline: Nobody has it all figured out. Let's figure it out together.
 description: >-
   A friendly meetup for people building web apps with AI. Share what you've
-  learned, swap the patterns that work, and be nice. Ruby roots, big tent. San Antonio, TX.
+  learned, swap the patterns that work, and be nice. Every stack welcome. San Antonio, TX.
 
 city: San Antonio, TX
-cadence: Monthly # TODO: if not monthly
+cadence: Monthly
 
 # Where we usually meet. Every meetup uses this unless it sets its own venue/address.
 venue: Geekdom
 venue_area: downtown San Antonio
 venue_address: "110 E Houston St, 3rd Floor, San Antonio, TX 78205"
-venue_map_url: "https://www.google.com/maps/search/?api=1&query=Geekdom%2C+110+E+Houston+St%2C+San+Antonio%2C+TX+78205"
+# How to find the room. Shown right after the venue name in the hero ("Geekdom, 3rd floor"), so keep it short.
+venue_directions: "3rd floor"
+# Parking note. The garage name inside it links to the garage's map.
+# Free only on Thursdays after 5 PM (Downtown Thursday), so the note says so.
+venue_parking: "Free parking Thursdays after 5 PM at City Tower Garage"
+venue_parking_garage: "City Tower Garage"
+venue_parking_url: "https://maps.google.com/?cid=914275600471472804" # City Tower Parking Garage
+
+# DEVSA, the San Antonio tech nonprofit we're part of. Linked from the organizers section.
+devsa_url: https://www.devsa.community
+
+# Show the "Meetups" section on the home page and its nav link. Hidden until
+# meetup details are settled; the hero still shows the next meetup either way.
+show_meetups: false
 
 # Links. Leave one blank ("") to hide its button.
-join_url: "https://www.meetup.com/" # TODO: Meetup / Luma group page
+join_url: "" # Hidden until "join" means something. Likely a Luma calendar.
 chat_url: "" # TODO: Discord / Slack invite
-speak_url: "mailto:hello@example.com?subject=I%27d%20like%20to%20give%20a%20talk" # TODO: form or email
-email: hello@example.com # TODO
+speak_url: "mailto:hello@aiwebdev.org?subject=I%27d%20like%20to%20give%20a%20talk&body=What%27s%20it%20about%2C%20and%20roughly%20how%20long%3F%0A%0A"
+email: hello@aiwebdev.org
+# Code of conduct reports. Forward it to every organizer, so it doesn't depend on one person.
+conduct_email: conduct@aiwebdev.org
 
-former_name: "our Ruby meetup" # TODO: e.g. "Portland Ruby Brigade"
+# Who runs the group, shown on the home page. Add a person here once they've agreed
+# to be listed. Photos go in src/images/ as square images, metadata stripped.
+organizers:
+  - name: Louis Vela
+    role: Organizer
+    photo: /images/louis-vela.webp
+    bio: >-
+      Louis started AI Web Dev to keep the friendly spirit of SA Ruby Coders going
+      as AI changes how all of us build for the web.
+    email: louis@aiwebdev.org
+    linkedin: https://www.linkedin.com/in/louisvela/
+
+former_name: "SA Ruby Coders"

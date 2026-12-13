@@ -3,6 +3,32 @@
    Ruby red heritage + sunny accents + chunky "sticker" cards.
    ───────────────────────────────────────────────────────── */
 
+/* Fonts are self-hosted (Latin subset, only the weights in use) so nothing
+   blocks rendering on a trip to Google. Display: 700-800, body: 400-700, mono: 600. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque-latin-700-800.woff2") format("woff2");
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-400-700.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --cream: #fff7ee;
   --cream-deep: #fbead8;
@@ -23,7 +49,6 @@
   --radius: 18px;
   --border: 2px solid var(--ink);
   --shadow: 5px 5px 0 var(--ink);
-  --shadow-hover: 8px 8px 0 var(--ink);
   --max: 1160px;
 }
 
@@ -69,7 +94,7 @@ h1 {
 }
 
 h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
   font-weight: 800;
 }
 
@@ -88,8 +113,9 @@ a {
   text-decoration-thickness: 2px;
 }
 
+/* Inline code is body weight, which JetBrains Mono isn't shipped in, so it uses the system mono. */
 code {
-  font-family: var(--font-mono);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.88em;
   background: var(--cream-deep);
   padding: 0.1em 0.35em;
@@ -109,6 +135,7 @@ code {
   font-size: 1.2rem;
   color: var(--muted);
   max-width: 60ch;
+  text-wrap: pretty;
 }
 
 .eyebrow {
@@ -210,16 +237,17 @@ code {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--cream) 88%, transparent);
+  background: color-mix(in srgb, var(--cream) 94%, transparent);
   backdrop-filter: blur(10px);
-  border-bottom: 2px solid transparent;
+  /* A solid rule, like the section borders, so the header never blends into what scrolls under it. */
+  border-bottom: var(--border);
 }
 
 .nav {
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  padding-block: 0.9rem;
+  padding-block: 0.75rem;
 }
 
 .brand {
@@ -228,7 +256,7 @@ code {
   gap: 0.6rem;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   color: var(--ink);
   text-decoration: none;
 }
@@ -252,27 +280,44 @@ code {
   text-decoration-color: var(--ruby);
 }
 
+/* Phones: the links move to a second row under the logo instead of vanishing. */
 @media (max-width: 760px) {
-  .nav-links {
-    display: none;
+  html {
+    scroll-padding-top: 7rem;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+    padding-block: 0.6rem;
   }
 
   .nav .btn {
     margin-left: auto;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    gap: 1.25rem;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    white-space: nowrap;
   }
 }
 
 /* ── Hero ──────────────────────────────────────────────── */
 
 .hero {
-  padding-block: clamp(3rem, 8vw, 6rem) clamp(3rem, 7vw, 5rem);
+  padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(3rem, 6vw, 4.5rem);
   overflow: hidden;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: clamp(2rem, 5vw, 4rem);
+  grid-template-columns: 1.5fr 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
   align-items: center;
 }
 
@@ -289,7 +334,9 @@ code {
   margin-bottom: 1.5rem;
 }
 
+
 .dot {
+  flex: none;
   width: 0.6rem;
   height: 0.6rem;
   border-radius: 50%;
@@ -302,9 +349,169 @@ code {
   color: var(--ruby);
 }
 
-.hero-note {
-  margin-top: 1rem;
+/* Three short sentences, one per line: each wraps (and balances) on its own. */
+.hero h1 {
+  font-size: clamp(2.1rem, 3.8vw, 2.85rem);
+}
+
+.hero-line {
+  display: block;
+}
+
+.hero-line + .hero-line {
+  margin-top: 0.08em;
+}
+
+.hero h1 .highlight {
+  margin-top: 0.08em;
+}
+
+/* Next meetup ticket: the date, the details and one action in one place.
+   The body comes first in the HTML (so "Next meetup" is read first); the grid puts the badge on the left. */
+.next-up {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 1rem 1.25rem;
+  margin-top: 1.5rem;
+  max-width: 600px;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--ruby);
+  padding: 1.1rem 1.25rem;
+}
+
+.next-up .date-badge {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.next-up-body {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* The one button sits under the details, so they keep the card's full width. */
+.next-up-action {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.next-up .eyebrow {
+  margin-bottom: 0.2rem;
+}
+
+.next-up-title {
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.35rem;
+}
+
+.next-up-desc {
   font-size: 0.95rem;
+  margin: 0 0 0.5rem;
+}
+
+/* Read by screen readers, not shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The "when": the line people look for, so it's in ink and a step bigger than the details. */
+.next-up-when {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.next-up-venue {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0.3rem 0 0;
+}
+
+.next-up-parking {
+  display: block;
+}
+
+/* Logistics links stay quiet: same colour as the text around them, thin underline. */
+.next-up-venue a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+}
+
+.next-up-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.9rem;
+  margin: 0.5rem 0 0;
+}
+
+.next-up-links a {
+  text-decoration-thickness: 1px;
+}
+
+/* Phones: the badge sits beside the label, title and time only; the "where" lines and
+   the button get the card's full width, so a short line doesn't wrap beside the badge. */
+@media (max-width: 560px) {
+  .next-up {
+    row-gap: 0;
+  }
+
+  .next-up-body {
+    display: contents;
+  }
+
+  .next-up-body > * {
+    grid-column: 2;
+  }
+
+  .next-up .date-badge {
+    grid-row: 1 / span 3;
+  }
+
+  .next-up .eyebrow { grid-row: 1; }
+  .next-up-title { grid-row: 2; }
+  .next-up-when { grid-row: 3; }
+
+  .next-up-desc,
+  .next-up-venue,
+  .next-up-links {
+    grid-column: 1 / -1;
+  }
+
+  .next-up-desc,
+  .next-up-venue {
+    margin-top: 0.75rem;
+  }
+
+  .next-up-action {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-self: stretch;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+}
+
+.hero-note {
+  margin-top: 1.25rem;
+  font-weight: 600;
 }
 
 .hero-art {
@@ -359,18 +566,63 @@ code {
   }
 
   .hero-art {
-    max-width: 480px;
+    width: min(100%, 360px);
+    margin-inline: auto;
+  }
+
+  /* One column now, so size the headline to the width: each sentence fills one line
+     (the longest is about 13.5em). */
+  .hero h1 {
+    font-size: min(calc((100vw - 2.5rem) / 14), 3.5rem);
+  }
+}
+
+@media (max-width: 560px) {
+  /* Too narrow for a sentence per line. Balancing each one split it into two
+     half-width lines, so the dark sentences run on together and fill the width. */
+  .hero h1 {
+    font-size: clamp(2rem, 9.5vw, 2.6rem);
+    text-wrap: pretty;
+  }
+
+  .hero-line {
+    display: inline;
+  }
+
+  .hero-line + .hero-line {
+    margin-top: 0;
+  }
+
+  .hero h1 .highlight {
+    margin-top: 0.15em;
+  }
+
+  .hero-art {
+    width: min(100%, 280px);
+    padding-block: 1rem 0.5rem;
+  }
+
+  .sticker {
+    font-size: 0.85rem;
+  }
+
+  .sticker-2 {
+    left: -0.75rem;
   }
 }
 
 /* ── Sections & cards ──────────────────────────────────── */
 
 .section {
-  padding-block: clamp(3.5rem, 8vw, 6rem);
+  padding-block: clamp(3.5rem, 7vw, 5rem);
 }
 
-.hero + .section {
+.hero + .section:not(.section-tinted) {
   padding-top: 1rem;
+}
+
+.section:not(.section-tinted) + .section:not(.section-tinted) {
+  padding-top: 0;
 }
 
 .section-tinted {
@@ -388,36 +640,103 @@ code {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 1.6rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* Four across, two by two, or one: never three plus an orphan. */
 .format-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
 }
 
-.format:hover,
-.value:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: var(--shadow-hover);
+@media (max-width: 1000px) {
+  .format-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-.format .icon {
-  display: inline-grid;
-  place-items: center;
-  font-size: 1.6rem;
-  width: 3.2rem;
-  height: 3.2rem;
-  border: var(--border);
-  border-radius: 14px;
-  background: var(--cream);
-  margin-bottom: 1rem;
+/* Phones: still two across (the cards are short), with tighter padding so the text has room. */
+@media (max-width: 560px) {
+  .format-grid {
+    gap: 0.85rem;
+  }
+
+  .format {
+    padding: 1rem;
+  }
+
+  .format h3 {
+    font-size: 1.05rem;
+  }
+
+  .format p {
+    font-size: 0.9rem;
+  }
 }
 
 .format p {
   color: var(--muted);
   margin: 0;
+}
+
+.format-sky { --accent: var(--sky); }
+.format-lilac { --accent: var(--lilac); }
+.format-sun { --accent: var(--sun); }
+.format-mint { --accent: var(--mint); }
+
+.agenda {
+  max-width: 560px;
+}
+
+.agenda-list {
+  list-style: none;
+  margin: 0;
+  padding-block: 1rem;
+}
+
+.agenda-list li {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 1rem;
+  padding-block: 0.6rem;
+  border-top: 1px dashed color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+.agenda-list li:first-child {
+  border-top: 0;
+}
+
+.agenda-time {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ruby);
+}
+
+/* Decorative, so it only shows where there's empty space beside the agenda. */
+.agenda-art {
+  display: none;
+}
+
+@media (min-width: 1001px) {
+  .agenda-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .agenda {
+    max-width: none;
+  }
+
+  .agenda-art {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    justify-self: center;
+  }
 }
 
 /* ── Values ────────────────────────────────────────────── */
@@ -427,107 +746,29 @@ code {
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
-.value {
-  display: flex;
-  gap: 1.1rem;
-  grid-column: span 2;
-}
-
-.value:nth-child(4),
-.value:nth-child(5) {
-  grid-column: span 3;
-}
-
-.value-num {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  border: var(--border);
-  border-radius: 50%;
-  background: var(--accent);
+/* The color stripe on top, shared with the About format cards. */
+.value,
+.format {
+  padding-top: 2.1rem;
+  box-shadow: inset 0 0.65rem 0 var(--accent), var(--shadow);
 }
 
 .value-ruby { --accent: #ffb3ad; }
 .value-sun { --accent: var(--sun); }
-.value-mint { --accent: var(--mint); }
 .value-lilac { --accent: var(--lilac); }
-.value-sky { --accent: var(--sky); }
-
-.value .origin {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--muted);
-}
 
 .value p:last-child {
   margin: 0;
 }
 
-@media (max-width: 960px) {
-  .values {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .value,
-  .value:nth-child(4),
-  .value:nth-child(5) {
-    grid-column: span 1;
-  }
-
-  .value:nth-child(5) {
-    grid-column: span 2;
-  }
-}
-
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .values {
     grid-template-columns: 1fr;
   }
-
-  .value {
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .value:nth-child(5) {
-    grid-column: span 1;
-  }
-}
-
-/* ── Big tent ──────────────────────────────────────────── */
-
-.tent {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.tent li {
-  font-weight: 600;
-  background: var(--paper);
-  border: var(--border);
-  border-radius: 999px;
-  padding: 0.5rem 1.1rem;
-  box-shadow: 3px 3px 0 var(--ink);
-}
-
-.tent li:nth-child(4n + 1) { transform: rotate(-1.5deg); }
-.tent li:nth-child(4n + 2) { transform: rotate(1deg); }
-.tent li:nth-child(4n + 3) { transform: rotate(-0.5deg); }
-
-.tent .tent-highlight {
-  background: var(--sun);
 }
 
 /* ── Meetups ───────────────────────────────────────────── */
@@ -586,6 +827,7 @@ code {
   padding: 0.2rem 0 0.35rem;
 }
 
+
 .meetup-body > :last-child {
   margin-bottom: 0;
 }
@@ -642,12 +884,24 @@ code {
 }
 
 .speak .eyebrow {
-  color: var(--sun);
+  display: inline-block;
+  color: var(--ink);
+  background: var(--sun);
+  border: var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
 }
 
 .speak p {
   max-width: 62ch;
   font-size: 1.1rem;
+}
+
+/* The card's padding is the bottom spacing, so the last paragraph doesn't add its own. */
+.speak p:last-child,
+.roots p:last-child,
+.footer-inner p:last-child {
+  margin-bottom: 0;
 }
 
 .speak .btn {
@@ -658,6 +912,97 @@ code {
   .speak {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* ── Organizers ────────────────────────────────────────── */
+
+.organizers-note {
+  margin: 2rem 0 0;
+  color: var(--muted);
+}
+
+.organizers {
+  display: grid;
+  /* auto-fill keeps a lone card at half width instead of stretching it */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  gap: 1.5rem;
+}
+
+.organizer {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.organizer-photo {
+  flex: none;
+  width: 8rem;
+  height: 8rem;
+  object-fit: cover;
+  border: var(--border);
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+}
+
+.organizer h3 {
+  margin: 0.25rem 0 0;
+}
+
+.organizer p {
+  color: var(--muted);
+  margin: 0.5rem 0 0;
+}
+
+.organizer .organizer-role {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ruby);
+  margin-top: 0.15rem;
+}
+
+.organizer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .organizer {
+    flex-direction: column;
+  }
+}
+
+/* One organizer: heading and DEVSA note on the left, the card on the right. */
+@media (min-width: 901px) {
+  .organizers-solo {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "head cards"
+      "note cards";
+    column-gap: 3rem;
+  }
+
+  .organizers-solo .section-head {
+    grid-area: head;
+    margin-bottom: 0;
+  }
+
+  .organizers-solo .organizers {
+    grid-area: cards;
+    grid-template-columns: 1fr;
+    align-self: center;
+  }
+
+  .organizers-solo .organizers-note {
+    grid-area: note;
+    margin-top: 1rem;
   }
 }
 
@@ -685,6 +1030,11 @@ code {
   border-radius: 50%;
   box-shadow: var(--shadow);
   transform: rotate(-8deg);
+}
+
+.roots-gem img {
+  width: 3.5rem;
+  height: 3.5rem;
 }
 
 .roots p {
@@ -718,7 +1068,7 @@ code {
 .site-footer {
   background: var(--ink);
   color: var(--cream);
-  padding-block: 3rem 1.5rem;
+  padding-block: 3rem;
 }
 
 .site-footer a {
@@ -764,14 +1114,8 @@ code {
   padding: 0;
   margin: 0;
   display: grid;
+  align-content: start; /* don't spread the links over the brand column's height */
   gap: 0.4rem;
-}
-
-.footer-fine {
-  margin-top: 2.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid #3a3545;
-  font-size: 0.9rem;
 }
 
 /* ── Motion ────────────────────────────────────────────── */

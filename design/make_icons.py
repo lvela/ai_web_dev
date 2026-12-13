@@ -1,4 +1,4 @@
-"""Generate the favicon set from the robot head-tile design.
+"""Generate the favicon set from the robot head designs.
 
     python3 design/make_icons.py
 
@@ -9,7 +9,8 @@ Output:
   src/images/apple-touch-icon.png  180px, full-bleed square (iOS rounds the corners itself)
   src/images/robot-head.svg        nav/footer icon (copied from design/icons/head.svg)
 
-The vector shapes match design/icons/head-tile.svg (64-unit grid).
+The favicons are the bare head with no background (design/icons/head-favicon.svg);
+the home-screen icon keeps the red tile (design/icons/head-tile.svg). Both use a 64-unit grid.
 """
 
 import shutil
@@ -26,38 +27,39 @@ INK = (30, 27, 38, 255)
 RUBY = (204, 52, 45, 255)
 WHITE = (255, 255, 255, 255)
 
-# 16x16, drawn pixel by pixel: R = red tile, W = white head, K = visor, . = transparent.
+# 16x16, drawn pixel by pixel: W = white head, K = ink outline and visor, . = transparent.
+# No background tile, so the head fills the square; the ink outline keeps it visible on light tabs.
 # Each eye is a 5-pixel arch, the smallest shape that still reads as the logo's smile.
 PIXELS_16 = """\
-.RRRRRRRRRRRRRR.
-RRRRRRRRRRRRRRRR
-RRRRRRRRRRRRRRRR
-RRRWWWWWWWWWWRRR
-RRWWWWWWWWWWWWRR
-RRWWKKKKKKKKWWRR
-RRWKKKKKKKKKKWRR
-RRWKKWKKKKWKKWRR
-RRWKWKWKKWKWKWRR
-RRWKWKWKKWKWKWRR
-RRWWKKKKKKKKWWRR
-RRWWWWWWWWWWWWRR
-RRRWWWWWWWWWWRRR
-RRRRRRRRRRRRRRRR
-RRRRRRRRRRRRRRRR
-.RRRRRRRRRRRRRR."""
+................
+..KKKKKKKKKKKK..
+.KWWWWWWWWWWWWK.
+KWWWWWWWWWWWWWWK
+KWWKKKKKKKKKKWWK
+KWKKKKKKKKKKKKWK
+KWKKKKKKKKKKKKWK
+KWKKKWKKKKWKKKWK
+KWKKWKWKKWKWKKWK
+KWKKWKWKKWKWKKWK
+KWKKKKKKKKKKKKWK
+KWWKKKKKKKKKKWWK
+KWWWWWWWWWWWWWWK
+.KWWWWWWWWWWWWK.
+..KKKKKKKKKKKK..
+................"""
 
 
 def pixel_icon():
     rows = PIXELS_16.splitlines()
     assert len(rows) == 16 and all(len(r) == 16 for r in rows)
-    palette = {".": (0, 0, 0, 0), "R": RUBY, "W": WHITE, "K": INK}
+    palette = {".": (0, 0, 0, 0), "W": WHITE, "K": INK}
     im = Image.new("RGBA", (16, 16))
     im.putdata([palette[c] for row in rows for c in row])
     return im
 
 
-def vector_icon(size, rounded=True):
-    """Head on a red tile, same shapes as design/icons/head-tile.svg."""
+def tile_icon(size, rounded=True):
+    """Head on a red tile, same shapes as design/icons/head-tile.svg (home-screen icon)."""
     k = size * SS / 64
     im = Image.new("RGBA", (size * SS, size * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -79,15 +81,34 @@ def vector_icon(size, rounded=True):
     return im.resize((size, size), Image.LANCZOS)
 
 
+def favicon_icon(size):
+    """Bare head on a transparent background, same shapes as design/icons/head-favicon.svg."""
+    k = size * SS / 64
+    im = Image.new("RGBA", (size * SS, size * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+
+    def box(u0, v0, u1, v1):
+        return (u0 * k, v0 * k, u1 * k, v1 * k)
+
+    d.rounded_rectangle(box(1.25, 5.25, 62.75, 58.75), radius=19.75 * k, fill=WHITE, outline=INK, width=round(3.5 * k))
+    d.rounded_rectangle(box(10, 16, 54, 48), radius=12 * k, fill=INK)
+    for cx in (22, 42):  # eyes: arch radius 5, stroke 5, short legs with round ends
+        d.arc(box(cx - 7.5, 34 - 7.5, cx + 7.5, 34 + 7.5), start=180, end=360, fill=WHITE, width=round(5 * k))
+        for lx in (cx - 5, cx + 5):
+            d.rectangle(box(lx - 2.5, 34, lx + 2.5, 36), fill=WHITE)
+            d.ellipse(box(lx - 2.5, 36 - 2.5, lx + 2.5, 36 + 2.5), fill=WHITE)
+    return im.resize((size, size), Image.LANCZOS)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     px16 = pixel_icon()
-    v32 = vector_icon(32)
-    v48 = vector_icon(48)
+    v32 = favicon_icon(32)
+    v48 = favicon_icon(48)
 
     px16.save(OUT / "favicon-16.png")
     v32.save(OUT / "favicon-32.png")
-    vector_icon(180, rounded=False).save(OUT / "apple-touch-icon.png")
+    tile_icon(180, rounded=False).save(OUT / "apple-touch-icon.png")
     # Save from the largest frame; Pillow uses the appended images for the matching sizes.
     v48.save(ROOT / "src" / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48)], append_images=[v32, px16])
     shutil.copy(ICONS / "head.svg", OUT / "robot-head.svg")

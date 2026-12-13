@@ -10,6 +10,7 @@
       <time datetime="<%= @meetup.date.iso8601 %>"><%= full_date %></time><% if @meetup.time %> · <%= @meetup.time %><% end %>
       <% if @meetup.venue %><br /><%= @meetup.venue %><% if @meetup.address %>, <%= @meetup.address %><% end %><% end %>
       <% if @meetup.map_url && @meetup.upcoming? %><br /><a class="map-link" href="<%= @meetup.map_url %>">Map &amp; directions →</a><% end %>
+      <% if @meetup.upcoming? && @meetup.starts_at %><br /><a class="map-link" href="<%= relative_url @meetup.ics_path %>" download>Add to calendar →</a><% end %>
     </p>
     <% if @meetup.description %><p><%= @meetup.description %></p><% end %>
 
@@ -24,7 +25,7 @@
       </ul>
     <% end %>
 
-    <% if @meetup.upcoming? %>
+    <% if @meetup.upcoming? && rsvp_url %>
       <a class="btn btn-primary" href="<%= rsvp_url %>">RSVP</a>
     <% elsif @meetup.recap_url %>
       <a class="text-link" href="<%= @meetup.recap_url %>">Recap &amp; slides →</a>

@@ -11,71 +11,133 @@ page_class: home
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="chip"><span class="dot"></span> <%= m.cadence %> meetup · <%= m.city %></p>
+      <% unless next_meetup %>
+        <p class="chip"><span class="dot"></span> <%= m.cadence %> meetup · <%= m.city %></p>
+      <% end %>
       <h1>
-        Building web apps with AI?
-        <span class="highlight">Nobody has it figured out yet.</span>
+        <span class="hero-line">Building web apps with AI?</span>
+        <span class="hero-line">Nobody has it all figured out.</span>
+        <span class="highlight">Let's figure it out together.</span>
       </h1>
       <p class="lede">
-        <strong>AI Web Dev</strong> is a friendly meetup where developers of every stack and
-        experience level come to share what they've learned, swap the patterns that work,
-        and figure out the rest together.
+        <strong>AI Web Dev</strong> is a friendly <%= m.city.split(",").first %> meetup where developers
+        of every stack share what they've learned and swap the patterns that work.
       </p>
-      <div class="actions">
-        <a class="btn btn-primary btn-large" href="<%= next_meetup&.rsvp_url || m.join_url %>">
-          <%= next_meetup ? "RSVP for #{next_meetup.date.strftime('%b %-d')}" : "Join the group" %>
-        </a>
-        <a class="btn btn-secondary btn-large" href="#speak">Give a 5-minute talk</a>
-      </div>
-      <p class="hero-note muted">
-        📍 <a href="<%= m.venue_map_url %>"><%= m.venue %></a>, <%= m.venue_area %>
-        <br />Free. Beginners welcome. Skeptics too.
-      </p>
+
+      <% if next_meetup %>
+        <%# Source order is label, title, date, so a screen reader hears "Next meetup" first; the grid puts the badge on the left. %>
+        <div class="next-up">
+          <div class="next-up-body">
+            <p class="eyebrow">Next meetup</p>
+            <h2 class="next-up-title"><%= next_meetup.title %></h2>
+            <% if next_meetup.description %><p class="next-up-desc"><%= next_meetup.description %></p><% end %>
+            <%# The "when". The badge shows the date to the eye, so the full date is here for screen readers. %>
+            <p class="next-up-when">
+              <time datetime="<%= (next_meetup.starts_at || next_meetup.date).iso8601 %>"><%= next_meetup.date.strftime("%A") %><span class="visually-hidden">, <%= next_meetup.date.strftime("%B %-d") %></span><% if next_meetup.time %> · <%= next_meetup.time %><% end %></time>
+            </p>
+            <%# The "where": venue, how to find the room, then parking. %>
+            <p class="next-up-venue">
+              <% if next_meetup.map_url %><a href="<%= next_meetup.map_url %>"><%= next_meetup.venue %></a><% else %><%= next_meetup.venue %><% end %><% if next_meetup.directions %>, <%= next_meetup.directions %><% end %>
+              <% if next_meetup.parking %>
+                <%# Only the garage name is a link, so the note reads as plain info, not an action. %>
+                <% before, garage, after = next_meetup.parking_url ? next_meetup.parking.partition(next_meetup.parking_garage.to_s) : [next_meetup.parking, "", ""] %>
+                <span class="next-up-parking"><%= before %><% if garage != "" %><a href="<%= next_meetup.parking_url %>"><%= garage %></a><% end %><%= after %></span>
+              <% end %>
+            </p>
+            <% links = [] %>
+            <% if next_meetup.rsvp_url && next_meetup.starts_at %><% links << [relative_url(next_meetup.ics_path), "Add to calendar", true] %><% end %>
+            <% if next_meetup.agenda.any? %><% links << ["#agenda", "See the agenda ↓", false] %><% end %>
+            <% if links.any? %>
+              <p class="next-up-links">
+                <% links.each do |href, label, download| %><a class="text-link" href="<%= href %>"<%= " download" if download %>><%= label %></a><% end %>
+              </p>
+            <% end %>
+          </div>
+          <%# The badge is for the eye; the "when" line above says the same to screen readers. %>
+          <div class="date-badge" aria-hidden="true">
+            <span class="date-month"><%= next_meetup.date.strftime("%b") %></span>
+            <span class="date-day"><%= next_meetup.date.day %></span>
+          </div>
+          <%# One button: RSVP once there's a page for it, otherwise "Add to calendar" is the action. %>
+          <% if next_meetup.rsvp_url %>
+            <a class="btn btn-primary btn-large next-up-action" href="<%= next_meetup.rsvp_url %>">RSVP</a>
+          <% elsif next_meetup.starts_at %>
+            <a class="btn btn-secondary next-up-action" href="<%= relative_url next_meetup.ics_path %>" download>Add to calendar</a>
+          <% end %>
+        </div>
+      <% else %>
+        <% if m.join_url.to_s != "" %>
+          <div class="actions">
+            <a class="btn btn-primary btn-large" href="<%= m.join_url %>">Join the group</a>
+          </div>
+        <% end %>
+        <p class="hero-note">
+          📍 <a href="<%= Meetup.map_url_for(m.venue, m.venue_address) %>"><%= m.venue %></a>
+        </p>
+      <% end %>
     </div>
 
     <div class="hero-art">
-      <img class="hero-logo" src="<%= relative_url '/images/logo.png' %>" alt="AI Web Dev logo: a friendly robot flashing a peace sign over a browser window" width="772" height="800" />
-      <span class="sticker sticker-1" aria-hidden="true">MINASWAN ❤️</span>
-      <span class="sticker sticker-2" aria-hidden="true">💎 Ruby roots</span>
-      <span class="sticker sticker-3" aria-hidden="true">⛺ Big tent</span>
+      <img class="hero-logo" src="<%= relative_url '/images/logo-mark.webp' %>" alt="AI Web Dev mascot: a friendly robot flashing a peace sign over a browser window" width="697" height="800" fetchpriority="high" />
+      <span class="sticker sticker-1" aria-hidden="true">Free 🍕</span>
+      <span class="sticker sticker-2" aria-hidden="true">Any stack</span>
+      <span class="sticker sticker-3" aria-hidden="true">Beginners welcome 👋</span>
     </div>
   </div>
 </section>
+
+<%# ── Agenda ──────────────────────────────────────────── %>
+<%# Its own section, right after the hero that announces the meetup. The art fills the empty half on wide screens only. %>
+<% if next_meetup&.agenda&.any? %>
+<section id="agenda" class="section section-tinted">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow"><%= next_meetup.title %> · <%= next_meetup.date.strftime("%A, %B %-d") %></p>
+      <h2>What the evening looks like</h2>
+    </div>
+    <div class="agenda-row">
+      <ol class="agenda agenda-list card">
+        <% next_meetup.agenda.each do |slot| %>
+          <li><span class="agenda-time"><%= slot.time %></span> <span><%= slot.item %></span></li>
+        <% end %>
+      </ol>
+      <img class="agenda-art" src="<%= relative_url '/images/evening.svg' %>" alt="" width="480" height="360" loading="lazy" />
+    </div>
+  </div>
+</section>
+<% end %>
 
 <%# ── About / formats ─────────────────────────────────── %>
 <section id="about" class="section">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow">What is this?</p>
+      <p class="eyebrow">About the meetup</p>
       <h2>Show &amp; tell for the AI era</h2>
       <p class="lede">
-        AI is changing how we build for the web, and everyone in the room has learned
-        something the rest of us haven't. So we meet up and share it.
+        AI is changing how we build for the web. Once a month we get together to
+        compare notes.
       </p>
     </div>
 
     <div class="format-grid">
-      <article class="card format">
-        <span class="icon">🛠️</span>
+      <article class="card format format-sky">
         <h3>Show &amp; Tell</h3>
-        <p>5-10 minute demos of what you built and how AI helped (or didn't). Live code beats slides.</p>
+        <p>Demos of what you built and how AI helped (or didn't). Works in progress welcome.</p>
       </article>
-      <article class="card format">
-        <span class="icon">🔁</span>
+      <article class="card format format-lilac">
         <h3>Pattern Swap</h3>
         <p>Bring a convention, prompt, <code>AGENTS.md</code>, or workflow that works for you. Steal liberally.</p>
       </article>
-      <article class="card format">
-        <span class="icon">🔥</span>
+      <article class="card format format-sun">
         <h3>The Messy Parts</h3>
         <p>Honest stories about what broke, what got hallucinated, and what you'd do differently.</p>
       </article>
-      <article class="card format">
-        <span class="icon">🍕</span>
-        <h3>Hang Out</h3>
-        <p>Snacks, good conversation, and helping each other get unstuck. Often the best part.</p>
+      <article class="card format format-mint">
+        <h3>Connect</h3>
+        <p>Pizza, good conversation, and connecting with others. Often the best part.</p>
       </article>
     </div>
+
   </div>
 </section>
 
@@ -84,85 +146,31 @@ page_class: home
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">What we value</p>
-      <h2>Ruby roots, pointed at AI</h2>
+      <h2>How we do things here</h2>
       <p class="lede">
-        We started as a Ruby meetup, and the Ruby community taught us that culture matters
-        as much as code. These are the values we brought with us.
+        Culture matters as much as code. Here's what you can count on when you walk in.
       </p>
     </div>
 
-    <ol class="values">
+    <ul class="values">
       <li class="card value value-ruby">
-        <span class="value-num">01</span>
-        <div>
-          <h3>Be nice</h3>
-          <p class="origin">From <a href="https://en.wiktionary.org/wiki/MINASWAN">MINASWAN</a>: "Matz is nice, so we are nice."</p>
-          <p>No question is too basic, and nobody gets mocked for a prompt, a bug, or how they use AI. We're kind to newcomers, to speakers, to people we disagree with, and (why not) to the robots too.</p>
-        </div>
+        <h3>Be nice</h3>
+        <p>No question is too basic, and nobody gets mocked for a prompt, a bug, or how they use AI. Enthusiasts, skeptics, and the quietly worried all have a seat. Disagreement is welcome; disrespect isn't.</p>
       </li>
       <li class="card value value-sun">
-        <span class="value-num">02</span>
-        <div>
-          <h3>Optimize for developer happiness</h3>
-          <p class="origin">From <a href="https://rubyonrails.org/doctrine#optimize-for-programmer-happiness">the Rails Doctrine</a></p>
-          <p>Ruby was designed to make programmers happy. AI should make building <em>more</em> fun. We share what makes the work joyful, not only what makes it faster, and we're honest when a workflow makes it worse.</p>
-        </div>
-      </li>
-      <li class="card value value-mint">
-        <span class="value-num">03</span>
-        <div>
-          <h3>Convention over configuration</h3>
-          <p class="origin">From <a href="https://rubyonrails.org/doctrine#convention-over-configuration">the Rails Doctrine</a></p>
-          <p>AI does its best work on clear, predictable patterns. We collect and swap them: project structures, context files, prompts, review habits. That way none of us has to reinvent them alone.</p>
-        </div>
+        <h3>Learn from anyone</h3>
+        <p>AI tools change every few months, so nobody here is the expert, us included. The person who started last week may have found something the 20-year veteran hasn't. Bring what you've learned, however small.</p>
       </li>
       <li class="card value value-lilac">
-        <span class="value-num">04</span>
-        <div>
-          <h3>Exalt beautiful code</h3>
-          <p class="origin">From <a href="https://rubyonrails.org/doctrine#beautiful-code">the Rails Doctrine</a></p>
-          <p>AI can write a lot of code quickly, so taste matters <em>more</em> now. We talk about getting AI to write code we're proud of, and how to tell when it hasn't.</p>
-        </div>
+        <h3>Care about the craft</h3>
+        <p>AI can write a lot of code fast, so taste matters <em>more</em> now. And if AI wrote it, you still own it: whether it's secure, accessible, and works for the people using it. We talk about getting code we're proud of, and how to tell when we're not.</p>
       </li>
-      <li class="card value value-sky">
-        <span class="value-num">05</span>
-        <div>
-          <h3>Push up a big tent</h3>
-          <p class="origin">From <a href="https://rubyonrails.org/doctrine#big-tent">the Rails Doctrine</a></p>
-          <p>Any language, framework, tool, or level. Disagreement is welcome and disrespect isn't. The more varied the room, the more we all learn.</p>
-        </div>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<%# ── Who it's for ────────────────────────────────────── %>
-<section id="who" class="section">
-  <div class="container who">
-    <div class="section-head">
-      <p class="eyebrow">Who it's for</p>
-      <h2>You. Probably.</h2>
-      <p class="lede">If you build things for the web and you're curious about AI, there's a seat for you.</p>
-    </div>
-    <ul class="tent" aria-label="People who come to AI Web Dev">
-      <li>Rubyists 💎</li>
-      <li>JavaScript &amp; TypeScript folks</li>
-      <li>Pythonistas 🐍</li>
-      <li>PHP &amp; Laravel devs</li>
-      <li>Go, Elixir, Rust, whatever</li>
-      <li>First-week coders</li>
-      <li>20-year veterans</li>
-      <li>Career changers</li>
-      <li>Designers who build</li>
-      <li>PMs &amp; founders</li>
-      <li>Students</li>
-      <li>AI enthusiasts 🤖</li>
-      <li class="tent-highlight">Healthy skeptics 🧐</li>
     </ul>
   </div>
 </section>
 
 <%# ── Meetups ─────────────────────────────────────────── %>
+<% if m.show_meetups %>
 <section id="meetups" class="section section-tinted">
   <div class="container">
     <div class="section-head">
@@ -173,14 +181,16 @@ page_class: home
     <% if upcoming.any? %>
       <div class="meetup-list">
         <% upcoming.each_with_index do |meetup, i| %>
-          <%= render MeetupCard.new(meetup:, join_url: m.join_url, featured: i.zero?) %>
+          <%= render MeetupCard.new(meetup:, featured: i.zero?) %>
         <% end %>
       </div>
     <% else %>
       <div class="card empty">
         <h3>The next meetup is being planned 🗓️</h3>
-        <p>Join the group and you'll be the first to know.</p>
-        <a class="btn btn-primary" href="<%= m.join_url %>">Join the group</a>
+        <% if m.join_url.to_s != "" %>
+          <p>Join the group and you'll be the first to know.</p>
+          <a class="btn btn-primary" href="<%= m.join_url %>">Join the group</a>
+        <% end %>
       </div>
     <% end %>
 
@@ -188,7 +198,7 @@ page_class: home
     <% if past.any? %>
       <div class="meetup-list meetup-list-past">
         <% past.each do |meetup| %>
-          <%= render MeetupCard.new(meetup:, join_url: m.join_url) %>
+          <%= render MeetupCard.new(meetup:) %>
         <% end %>
       </div>
     <% else %>
@@ -196,6 +206,68 @@ page_class: home
     <% end %>
   </div>
 </section>
+<% end %>
+
+<%# ── Roots ───────────────────────────────────────────── %>
+<section id="roots" class="section">
+  <div class="container roots">
+    <span class="roots-gem" aria-hidden="true"><img src="<%= relative_url '/images/ruby.svg' %>" alt="" width="56" height="56" /></span>
+    <div>
+      <h2>Our roots</h2>
+      <p>
+        AI Web Dev grew out of <%= m.former_name %>. We loved the community, the kindness, the
+        craft, and the joy, and we didn't want to lose any of it. As AI started changing how
+        <em>everyone</em> builds for the web, we widened the doors so more people could join in.
+        Same friendly faces, bigger tent.
+      </p>
+      <p>
+        Our values grew out of the Ruby world, especially
+        <a href="https://en.wiktionary.org/wiki/MINASWAN">MINASWAN</a> ("Matz is nice, so we are
+        nice") and <a href="https://rubyonrails.org/doctrine">the Rails Doctrine</a>. You don't need
+        to have written a line of Ruby to share them.
+      </p>
+      <% if m.join_url.to_s != "" || m.chat_url.to_s != "" %>
+        <div class="actions">
+          <% if m.join_url.to_s != "" %><a class="btn btn-primary" href="<%= m.join_url %>">Join the group</a><% end %>
+          <% if m.chat_url.to_s != "" %><a class="btn btn-secondary" href="<%= m.chat_url %>">Join the chat</a><% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<%# ── Organizers ──────────────────────────────────────── %>
+<% organizers = Array(m.organizers) %>
+<% if organizers.any? %>
+<section id="organizers" class="section section-tinted">
+  <%# With one organizer, the heading sits beside the card on wide screens so the card doesn't float at half width. %>
+  <div class="container<%= " organizers-solo" if organizers.one? %>">
+    <div class="section-head">
+      <p class="eyebrow">Who's running it</p>
+      <h2><%= organizers.one? ? "Say hi to your organizer" : "Say hi to your organizers" %></h2>
+    </div>
+    <div class="organizers">
+      <% organizers.each do |person| %>
+        <article class="card organizer">
+          <img class="organizer-photo" src="<%= relative_url person.photo %>" alt="<%= person.name %>" width="400" height="400" loading="lazy" />
+          <div>
+            <h3><%= person.name %></h3>
+            <p class="organizer-role"><%= person.role %></p>
+            <p><%= person.bio %></p>
+            <p class="organizer-links">
+              <% if person.email %><a class="text-link" href="mailto:<%= person.email %>"><%= person.email %></a><% end %>
+              <% if person.linkedin %><a class="text-link" href="<%= person.linkedin %>">LinkedIn</a><% end %>
+            </p>
+          </div>
+        </article>
+      <% end %>
+    </div>
+    <% if m.devsa_url %>
+      <p class="organizers-note">We're part of <a class="text-link" href="<%= m.devsa_url %>">DEVSA</a>, the nonprofit that connects San Antonio's tech groups.</p>
+    <% end %>
+  </div>
+</section>
+<% end %>
 
 <%# ── Speak ───────────────────────────────────────────── %>
 <section id="speak" class="section">
@@ -205,32 +277,12 @@ page_class: home
         <p class="eyebrow">Call for talks</p>
         <h2>Learned something? That's a talk.</h2>
         <p>
-          Five minutes is plenty. A prompt that saved your week, a refactor AI nailed (or wrecked),
+          Five minutes is plenty, and longer is welcome too. A prompt that saved your week, a refactor AI nailed (or wrecked),
           a convention that keeps your agent on track. <strong>First-time speakers are especially
           welcome</strong>, and we're happy to help you prepare.
         </p>
       </div>
       <a class="btn btn-light btn-large" href="<%= m.speak_url %>">Pitch a talk</a>
-    </div>
-  </div>
-</section>
-
-<%# ── Roots ───────────────────────────────────────────── %>
-<section id="roots" class="section">
-  <div class="container roots">
-    <span class="roots-gem" aria-hidden="true">💎</span>
-    <div>
-      <h2>Our roots</h2>
-      <p>
-        AI Web Dev grew out of <%= m.former_name %>. We loved the community, the kindness, the
-        craft, and the joy, and we didn't want to lose any of it. As AI started changing how
-        <em>everyone</em> builds for the web, we widened the doors so more people could join in.
-        Same friendly faces, bigger tent.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="<%= m.join_url %>">Join the group</a>
-        <% if m.chat_url.to_s != "" %><a class="btn btn-secondary" href="<%= m.chat_url %>">Join the chat</a><% end %>
-      </div>
     </div>
   </div>
 </section>
