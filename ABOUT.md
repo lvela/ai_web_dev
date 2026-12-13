@@ -48,7 +48,7 @@ No question is too basic, and nobody gets mocked for a prompt, a bug, or how the
 Enthusiasts, skeptics, and the quietly worried all have a seat. Disagreement is welcome;
 disrespect isn't.
 
-### 2. Everyone has something to teach
+### 2. Learn from anyone
 AI tools change every few months, so nobody here is the expert, us included. The person
 who started last week may have found something the 20-year veteran hasn't. Bring what
 you've learned, however small.
