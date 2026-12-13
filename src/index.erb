@@ -209,20 +209,30 @@ page_class: home
 </section>
 <% end %>
 
-<%# ── Speak ───────────────────────────────────────────── %>
-<section id="speak" class="section">
-  <div class="container">
-    <div class="speak card">
-      <div>
-        <p class="eyebrow">Call for talks</p>
-        <h2>Learned something? That's a talk.</h2>
-        <p>
-          Five minutes is plenty, and longer is welcome too. A prompt that saved your week, a refactor AI nailed (or wrecked),
-          a convention that keeps your agent on track. <strong>First-time speakers are especially
-          welcome</strong>, and we're happy to help you prepare.
-        </p>
-      </div>
-      <a class="btn btn-light btn-large" href="<%= m.speak_url %>">Pitch a talk</a>
+<%# ── Roots ───────────────────────────────────────────── %>
+<section id="roots" class="section">
+  <div class="container roots">
+    <span class="roots-gem" aria-hidden="true"><img src="<%= relative_url '/images/ruby.svg' %>" alt="" width="56" height="56" /></span>
+    <div>
+      <h2>Our roots</h2>
+      <p>
+        AI Web Dev grew out of <%= m.former_name %>. We loved the community, the kindness, the
+        craft, and the joy, and we didn't want to lose any of it. As AI started changing how
+        <em>everyone</em> builds for the web, we widened the doors so more people could join in.
+        Same friendly faces, bigger tent.
+      </p>
+      <p>
+        Our values grew out of the Ruby world, especially
+        <a href="https://en.wiktionary.org/wiki/MINASWAN">MINASWAN</a> ("Matz is nice, so we are
+        nice") and <a href="https://rubyonrails.org/doctrine">the Rails Doctrine</a>. You don't need
+        to have written a line of Ruby to share them.
+      </p>
+      <% if m.join_url.to_s != "" || m.chat_url.to_s != "" %>
+        <div class="actions">
+          <% if m.join_url.to_s != "" %><a class="btn btn-primary" href="<%= m.join_url %>">Join the group</a><% end %>
+          <% if m.chat_url.to_s != "" %><a class="btn btn-secondary" href="<%= m.chat_url %>">Join the chat</a><% end %>
+        </div>
+      <% end %>
     </div>
   </div>
 </section>
@@ -260,30 +270,20 @@ page_class: home
 </section>
 <% end %>
 
-<%# ── Roots ───────────────────────────────────────────── %>
-<section id="roots" class="section">
-  <div class="container roots">
-    <span class="roots-gem" aria-hidden="true"><img src="<%= relative_url '/images/ruby.svg' %>" alt="" width="56" height="56" /></span>
-    <div>
-      <h2>Our roots</h2>
-      <p>
-        AI Web Dev grew out of <%= m.former_name %>. We loved the community, the kindness, the
-        craft, and the joy, and we didn't want to lose any of it. As AI started changing how
-        <em>everyone</em> builds for the web, we widened the doors so more people could join in.
-        Same friendly faces, bigger tent.
-      </p>
-      <p>
-        Our values grew out of the Ruby world, especially
-        <a href="https://en.wiktionary.org/wiki/MINASWAN">MINASWAN</a> ("Matz is nice, so we are
-        nice") and <a href="https://rubyonrails.org/doctrine">the Rails Doctrine</a>. You don't need
-        to have written a line of Ruby to share them.
-      </p>
-      <% if m.join_url.to_s != "" || m.chat_url.to_s != "" %>
-        <div class="actions">
-          <% if m.join_url.to_s != "" %><a class="btn btn-primary" href="<%= m.join_url %>">Join the group</a><% end %>
-          <% if m.chat_url.to_s != "" %><a class="btn btn-secondary" href="<%= m.chat_url %>">Join the chat</a><% end %>
-        </div>
-      <% end %>
+<%# ── Speak ───────────────────────────────────────────── %>
+<section id="speak" class="section">
+  <div class="container">
+    <div class="speak card">
+      <div>
+        <p class="eyebrow">Call for talks</p>
+        <h2>Learned something? That's a talk.</h2>
+        <p>
+          Five minutes is plenty, and longer is welcome too. A prompt that saved your week, a refactor AI nailed (or wrecked),
+          a convention that keeps your agent on track. <strong>First-time speakers are especially
+          welcome</strong>, and we're happy to help you prepare.
+        </p>
+      </div>
+      <a class="btn btn-light btn-large" href="<%= m.speak_url %>">Pitch a talk</a>
     </div>
   </div>
 </section>
