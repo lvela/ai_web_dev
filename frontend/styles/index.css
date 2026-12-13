@@ -669,18 +669,6 @@ code {
   }
 }
 
-.format .icon {
-  display: inline-grid;
-  place-items: center;
-  font-size: 1.6rem;
-  width: 3.2rem;
-  height: 3.2rem;
-  border: var(--border);
-  border-radius: 14px;
-  background: var(--cream);
-  margin-bottom: 1rem;
-}
-
 .format p {
   color: var(--muted);
   margin: 0;
@@ -732,7 +720,7 @@ code {
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
@@ -743,14 +731,13 @@ code {
 
 .value-ruby { --accent: #ffb3ad; }
 .value-sun { --accent: var(--sun); }
-.value-mint { --accent: var(--mint); }
 .value-lilac { --accent: var(--lilac); }
 
 .value p:last-child {
   margin: 0;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .values {
     grid-template-columns: 1fr;
   }
