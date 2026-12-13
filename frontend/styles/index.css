@@ -679,6 +679,11 @@ code {
   margin: 0;
 }
 
+.format-sky { --accent: var(--sky); }
+.format-lilac { --accent: var(--lilac); }
+.format-sun { --accent: var(--sun); }
+.format-mint { --accent: var(--mint); }
+
 .agenda {
   max-width: 560px;
 }
@@ -745,7 +750,9 @@ code {
   gap: 1.5rem;
 }
 
-.value {
+/* The color stripe on top, shared with the About format cards. */
+.value,
+.format {
   padding-top: 2.1rem;
   box-shadow: inset 0 0.65rem 0 var(--accent), var(--shadow);
 }
