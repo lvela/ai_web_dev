@@ -1,0 +1,34 @@
+# GitHub opens a pull request when one of these has an update.
+# Small updates come together in one request; major versions come one by one.
+version: 2
+updates:
+- package-ecosystem: bundler
+  directory: "/"
+  schedule:
+    interval: weekly
+    day: friday
+  open-pull-requests-limit: 5
+  groups:
+    small-gem-updates:
+      update-types: [minor, patch]
+- package-ecosystem: npm
+  directory: "/"
+  schedule:
+    interval: weekly
+    day: friday
+  open-pull-requests-limit: 5
+  groups:
+    small-npm-updates:
+      update-types: [minor, patch]
+      # On its own: package.json's allowScripts names an exact esbuild version,
+      # which has to change along with it.
+      exclude-patterns: [esbuild]
+- package-ecosystem: github-actions
+  directory: "/"
+  schedule:
+    interval: weekly
+    day: friday
+  open-pull-requests-limit: 5
+  groups:
+    actions:
+      patterns: ["*"]
