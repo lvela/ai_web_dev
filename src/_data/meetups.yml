@@ -30,7 +30,7 @@
     - { time: "6:55", item: "Talk 2 (TBD)" }
     - { time: "7:10", item: "Hang out" }
     - { time: "7:30", item: "Wrap up" }
-  # rsvp_url: TODO the DEVSA event page, or Luma (https://lu.ma/...)
+  rsvp_url: https://www.devsa.community/events/ai-web-dev-kickoff-feb-11
 
 # Add your past Ruby meetups here too. They're part of the story.
 # - title: "Ruby meetup: Hotwire deep dive"
